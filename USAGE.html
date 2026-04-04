@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>usage – Quarto Site</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-be3771519f21acc1c5b6733774c6dcd8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Quarto Site</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#quarto-cms---ユーザーマニュアル" id="toc-quarto-cms---ユーザーマニュアル" class="nav-link active" data-scroll-target="#quarto-cms---ユーザーマニュアル">Quarto CMS - ユーザーマニュアル</a>
+  <ul class="collapse">
+  <li><a href="#概要" id="toc-概要" class="nav-link" data-scroll-target="#概要">概要</a></li>
+  <li><a href="#前提条件" id="toc-前提条件" class="nav-link" data-scroll-target="#前提条件">前提条件</a>
+  <ul class="collapse">
+  <li><a href="#インストール確認" id="toc-インストール確認" class="nav-link" data-scroll-target="#インストール確認">インストール確認</a></li>
+  <li><a href="#必要ツールのインストール" id="toc-必要ツールのインストール" class="nav-link" data-scroll-target="#必要ツールのインストール">必要ツールのインストール</a></li>
+  </ul></li>
+  <li><a href="#セットアップ-初回のみ" id="toc-セットアップ-初回のみ" class="nav-link" data-scroll-target="#セットアップ-初回のみ">セットアップ (初回のみ)</a>
+  <ul class="collapse">
+  <li><a href="#リポジトリをクローン" id="toc-リポジトリをクローン" class="nav-link" data-scroll-target="#リポジトリをクローン">1. リポジトリをクローン</a></li>
+  <li><a href="#python依存をインストール" id="toc-python依存をインストール" class="nav-link" data-scroll-target="#python依存をインストール">2. Python依存をインストール</a></li>
+  <li><a href="#lexicalエディタをビルド" id="toc-lexicalエディタをビルド" class="nav-link" data-scroll-target="#lexicalエディタをビルド">3. Lexicalエディタをビルド</a></li>
+  <li><a href="#github-pagesの設定" id="toc-github-pagesの設定" class="nav-link" data-scroll-target="#github-pagesの設定">4. GitHub Pagesの設定</a></li>
+  </ul></li>
+  <li><a href="#起動方法" id="toc-起動方法" class="nav-link" data-scroll-target="#起動方法">起動方法</a></li>
+  <li><a href="#エディタの使い方" id="toc-エディタの使い方" class="nav-link" data-scroll-target="#エディタの使い方">エディタの使い方</a>
+  <ul class="collapse">
+  <li><a href="#方法1-flask標準エディタ-推奨" id="toc-方法1-flask標準エディタ-推奨" class="nav-link" data-scroll-target="#方法1-flask標準エディタ-推奨">方法1: Flask標準エディタ (推奨)</a></li>
+  <li><a href="#方法2-lexical-rich-textエディタ" id="toc-方法2-lexical-rich-textエディタ" class="nav-link" data-scroll-target="#方法2-lexical-rich-textエディタ">方法2: Lexical Rich Textエディタ</a></li>
+  <li><a href="#方法3-streamlitダッシュボード" id="toc-方法3-streamlitダッシュボード" class="nav-link" data-scroll-target="#方法3-streamlitダッシュボード">方法3: Streamlitダッシュボード</a></li>
+  </ul></li>
+  <li><a href="#画像の挿入" id="toc-画像の挿入" class="nav-link" data-scroll-target="#画像の挿入">画像の挿入</a>
+  <ul class="collapse">
+  <li><a href="#方法a-アップロード-flaskエディタ" id="toc-方法a-アップロード-flaskエディタ" class="nav-link" data-scroll-target="#方法a-アップロード-flaskエディタ">方法A: アップロード (Flaskエディタ)</a></li>
+  <li><a href="#方法b-外部url" id="toc-方法b-外部url" class="nav-link" data-scroll-target="#方法b-外部url">方法B: 外部URL</a></li>
+  </ul></li>
+  <li><a href="#サイトビルドと公開" id="toc-サイトビルドと公開" class="nav-link" data-scroll-target="#サイトビルドと公開">サイトビルドと公開</a>
+  <ul class="collapse">
+  <li><a href="#ローカルプレビュー" id="toc-ローカルプレビュー" class="nav-link" data-scroll-target="#ローカルプレビュー">ローカルプレビュー</a></li>
+  <li><a href="#自動デプロイ-おすすめ" id="toc-自動デプロイ-おすすめ" class="nav-link" data-scroll-target="#自動デプロイ-おすすめ">自動デプロイ (おすすめ)</a></li>
+  </ul></li>
+  <li><a href="#設定変更" id="toc-設定変更" class="nav-link" data-scroll-target="#設定変更">設定変更</a>
+  <ul class="collapse">
+  <li><a href="#サイトタイトルナビゲーション" id="toc-サイトタイトルナビゲーション" class="nav-link" data-scroll-target="#サイトタイトルナビゲーション">サイトタイトル・ナビゲーション</a></li>
+  <li><a href="#テーマ変更" id="toc-テーマ変更" class="nav-link" data-scroll-target="#テーマ変更">テーマ変更</a></li>
+  </ul></li>
+  <li><a href="#ai-assistant-ollama" id="toc-ai-assistant-ollama" class="nav-link" data-scroll-target="#ai-assistant-ollama">AI Assistant (Ollama)</a>
+  <ul class="collapse">
+  <li><a href="#ollama-설치方法" id="toc-ollama-설치方法" class="nav-link" data-scroll-target="#ollama-설치方法">Ollama 설치方法</a></li>
+  <li><a href="#使用方法" id="toc-使用方法" class="nav-link" data-scroll-target="#使用方法">使用方法</a></li>
+  </ul></li>
+  <li><a href="#ファイル構成" id="toc-ファイル構成" class="nav-link" data-scroll-target="#ファイル構成">ファイル構成</a></li>
+  <li><a href="#トラブルシューティング" id="toc-トラブルシューティング" class="nav-link" data-scroll-target="#トラブルシューティング">トラブルシューティング</a>
+  <ul class="collapse">
+  <li><a href="#q-エディタが開かない" id="toc-q-エディタが開かない" class="nav-link" data-scroll-target="#q-エディタが開かない">Q: エディタが開かない</a></li>
+  <li><a href="#q-quarto-command-not-found" id="toc-q-quarto-command-not-found" class="nav-link" data-scroll-target="#q-quarto-command-not-found">Q: 「quarto: command not found」</a></li>
+  <li><a href="#q-lexicalエディタが白画面" id="toc-q-lexicalエディタが白画面" class="nav-link" data-scroll-target="#q-lexicalエディタが白画面">Q: Lexicalエディタが白画面</a></li>
+  <li><a href="#q-github-pagesに公開されない" id="toc-q-github-pagesに公開されない" class="nav-link" data-scroll-target="#q-github-pagesに公開されない">Q: GitHub Pagesに公開されない</a></li>
+  <li><a href="#q-画像が表示されない" id="toc-q-画像が表示されない" class="nav-link" data-scroll-target="#q-画像が表示されない">Q: 画像が表示されない</a></li>
+  </ul></li>
+  <li><a href="#コマンド早見表" id="toc-コマンド早見表" class="nav-link" data-scroll-target="#コマンド早見表">コマンド早見表</a></li>
+  <li><a href="#セキュリティ注意" id="toc-セキュリティ注意" class="nav-link" data-scroll-target="#セキュリティ注意">セキュリティ注意</a></li>
+  <li><a href="#サポート" id="toc-サポート" class="nav-link" data-scroll-target="#サポート">サポート</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="quarto-cms---ユーザーマニュアル" class="level1">
+<h1>Quarto CMS - ユーザーマニュアル</h1>
+<p>Quartoベースの静的サイトと、ブラウザベースのエディタを組み合わせたCMSツールです。</p>
+<hr>
+<section id="概要" class="level2">
+<h2 class="anchored" data-anchor-id="概要">概要</h2>
+<p>このツールでできること：</p>
+<ul>
+<li><strong>コンテンツ作成</strong>: Rich Textエディタ（Lexical）で記事を書いて、Markdown形式で保存</li>
+<li><strong>サイト生成</strong>: QuartoでMarkdown(.qmd)ファイルをHTML网站に変換</li>
+<li><strong>公開</strong>: GitHub Pagesに自動デプロイ</li>
+</ul>
+<hr>
+</section>
+<section id="前提条件" class="level2">
+<h2 class="anchored" data-anchor-id="前提条件">前提条件</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>必要環境</th>
+<th>バージョン</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python</td>
+<td>3.10 以上</td>
+</tr>
+<tr class="even">
+<td>Node.js</td>
+<td>16 以上</td>
+</tr>
+<tr class="odd">
+<td>Quarto</td>
+<td>最新版</td>
+</tr>
+<tr class="even">
+<td>Git</td>
+<td>最新版</td>
+</tr>
+<tr class="odd">
+<td>macOS / Linux / WSL</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<section id="インストール確認" class="level3">
+<h3 class="anchored" data-anchor-id="インストール確認">インストール確認</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 各ツールのバージョン確認</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span>   <span class="co"># → Python 3.10以上</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> <span class="at">--version</span>      <span class="co"># → v16以上</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> <span class="at">--version</span>    <span class="co"># → 最新版</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> <span class="at">--version</span>       <span class="co"># → 最新版</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="必要ツールのインストール" class="level3">
+<h3 class="anchored" data-anchor-id="必要ツールのインストール">必要ツールのインストール</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># macOSの場合 (Homebrew)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install python@3.11 node quarto git</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Node.js (npmはNode.jsに付属)</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> <span class="at">--version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+</section>
+<section id="セットアップ-初回のみ" class="level2">
+<h2 class="anchored" data-anchor-id="セットアップ-初回のみ">セットアップ (初回のみ)</h2>
+<section id="リポジトリをクローン" class="level3">
+<h3 class="anchored" data-anchor-id="リポジトリをクローン">1. リポジトリをクローン</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/<span class="op">&lt;</span>username<span class="op">&gt;</span>/quarto-cms-pe.git</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> quarto-cms-pe</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="python依存をインストール" class="level3">
+<h3 class="anchored" data-anchor-id="python依存をインストール">2. Python依存をインストール</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<blockquote class="blockquote">
+<p><code>uv</code>がない場合: <code>pip install uv</code> でインストール</p>
+</blockquote>
+</section>
+<section id="lexicalエディタをビルド" class="level3">
+<h3 class="anchored" data-anchor-id="lexicalエディタをビルド">3. Lexicalエディタをビルド</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tools/lexical_frontend</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../..</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="github-pagesの設定" class="level3">
+<h3 class="anchored" data-anchor-id="github-pagesの設定">4. GitHub Pagesの設定</h3>
+<ol type="1">
+<li>GitHubリポジトリを開く</li>
+<li><strong>Settings</strong> → <strong>Pages</strong> → <strong>Source</strong></li>
+<li><code>gh-pages</code> ブランチを選択</li>
+<li>保存</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="起動方法" class="level2">
+<h2 class="anchored" data-anchor-id="起動方法">起動方法</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tools/run_editor.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>自動的に以下が起動します：</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 25%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>サービス</th>
+<th>URL</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Streamlit</td>
+<td>http://127.0.0.1:8501</td>
+<td>ダッシュボード</td>
+</tr>
+<tr class="even">
+<td>Flask Editor</td>
+<td>http://127.0.0.1:8765</td>
+<td>基本エディタ</td>
+</tr>
+<tr class="odd">
+<td>Lexical Editor</td>
+<td>http://127.0.0.1:8765/editor/new</td>
+<td>Rich Textエディタ</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="blockquote">
+<p><strong>注意</strong>: ブラウザでhttp://127.0.0.1:8765 か http://127.0.0.1:8501 を開いてください</p>
+</blockquote>
+<hr>
+</section>
+<section id="エディタの使い方" class="level2">
+<h2 class="anchored" data-anchor-id="エディタの使い方">エディタの使い方</h2>
+<section id="方法1-flask標準エディタ-推奨" class="level3">
+<h3 class="anchored" data-anchor-id="方法1-flask標準エディタ-推奨">方法1: Flask標準エディタ (推奨)</h3>
+<p><strong>URL</strong>: http://127.0.0.1:8765</p>
+<ol type="1">
+<li><strong>新規作成</strong>: 左メニューの「+ New Post」をクリック</li>
+<li><strong>編集</strong>: slug・タイトル・本文を入力</li>
+<li><strong>保存</strong>: 「Save」ボタンをクリック</li>
+<li><strong>プレビュー</strong>: 右側にリアルタイムプレビューが表示</li>
+</ol>
+<p><strong>書式ツール</strong>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>ボタン</th>
+<th>機能</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B</td>
+<td>太字</td>
+</tr>
+<tr class="even">
+<td>I</td>
+<td>斜体</td>
+</tr>
+<tr class="odd">
+<td>U</td>
+<td>下線</td>
+</tr>
+<tr class="even">
+<td>H1/H2/H3</td>
+<td>見出し</td>
+</tr>
+<tr class="odd">
+<td>”</td>
+<td>引用</td>
+</tr>
+<tr class="even">
+<td>🔗</td>
+<td>リンク挿入</td>
+</tr>
+<tr class="odd">
+<td>🖼</td>
+<td>画像挿入</td>
+</tr>
+<tr class="even">
+<td>•</td>
+<td>箇条書き</td>
+</tr>
+<tr class="odd">
+<td>1.</td>
+<td>番号付きリスト</td>
+</tr>
+<tr class="even">
+<td>▦</td>
+<td>テーブル挿入</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="方法2-lexical-rich-textエディタ" class="level3">
+<h3 class="anchored" data-anchor-id="方法2-lexical-rich-textエディタ">方法2: Lexical Rich Textエディタ</h3>
+<p><strong>URL</strong>: http://127.0.0.1:8765/editor/new</p>
+<ol type="1">
+<li><strong>slug入力</strong>: ファイル名になる英数字 (例: <code>my-first-post</code>)</li>
+<li><strong>タイトル入力</strong>: 記事タイトル</li>
+<li><strong>本文編集</strong>: Rich Textエディタで執筆</li>
+<li><strong>保存</strong>: 「Save」ボタンをクリック</li>
+</ol>
+<p><strong>特徴</strong>: - Microsoft Word風の操作感 - Bold / Italic書式 - Callout / Diagram挿入ボタン - Markdown形式で自動保存</p>
+<hr>
+</section>
+<section id="方法3-streamlitダッシュボード" class="level3">
+<h3 class="anchored" data-anchor-id="方法3-streamlitダッシュボード">方法3: Streamlitダッシュボード</h3>
+<p><strong>URL</strong>: http://127.0.0.1:8501</p>
+<ol type="1">
+<li>「Open Full Editor」をクリック → Flaskエディタが開く</li>
+<li>Quick ActionsからRender / Publishを実行</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="画像の挿入" class="level2">
+<h2 class="anchored" data-anchor-id="画像の挿入">画像の挿入</h2>
+<section id="方法a-アップロード-flaskエディタ" class="level3">
+<h3 class="anchored" data-anchor-id="方法a-アップロード-flaskエディタ">方法A: アップロード (Flaskエディタ)</h3>
+<ol type="1">
+<li>左メニューの「画像」セクションを開く</li>
+<li>「ファイルを選択」→「📤 Upload」</li>
+<li>画像が<code>/assets/</code>に保存される</li>
+<li>エディタで「🖼 画像」ボタン → 画像URLを入力</li>
+</ol>
+</section>
+<section id="方法b-外部url" class="level3">
+<h3 class="anchored" data-anchor-id="方法b-外部url">方法B: 外部URL</h3>
+<pre><code>https://example.com/image.jpg</code></pre>
+<hr>
+</section>
+</section>
+<section id="サイトビルドと公開" class="level2">
+<h2 class="anchored" data-anchor-id="サイトビルドと公開">サイトビルドと公開</h2>
+<section id="ローカルプレビュー" class="level3">
+<h3 class="anchored" data-anchor-id="ローカルプレビュー">ローカルプレビュー</h3>
+<section id="方法1-streamlitダッシュボード" class="level4">
+<h4 class="anchored" data-anchor-id="方法1-streamlitダッシュボード">方法1: Streamlitダッシュボード</h4>
+<ol type="1">
+<li>「🔄 Quarto Render」ボタンをクリック</li>
+<li>「🚀 Push (Publish)」でgh-pagesにデプロイ</li>
+</ol>
+</section>
+<section id="方法2-ターミナル" class="level4">
+<h4 class="anchored" data-anchor-id="方法2-ターミナル">方法2: ターミナル</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /path/to/quarto-cms-pe</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># HTMLを生成 (_site/ ディレクトリ)</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># GitHub Pagesに公開</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> publish gh-pages</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="自動デプロイ-おすすめ" class="level3">
+<h3 class="anchored" data-anchor-id="自動デプロイ-おすすめ">自動デプロイ (おすすめ)</h3>
+<p>mainブランチにpushすると、GitHub Actionsが自動実行：</p>
+<pre><code>main push → GitHub Actions → quarto render → gh-pages deploy</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Update content"</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>数分後、 https://<username>.github.io/quarto-cms-pe で公開されます。</username></p>
+<hr>
+</section>
+</section>
+<section id="設定変更" class="level2">
+<h2 class="anchored" data-anchor-id="設定変更">設定変更</h2>
+<section id="サイトタイトルナビゲーション" class="level3">
+<h3 class="anchored" data-anchor-id="サイトタイトルナビゲーション">サイトタイトル・ナビゲーション</h3>
+<p><strong>URL</strong>: http://127.0.0.1:8765/config</p>
+<p><code>_quarto.yml</code> をWeb UIから編集できます。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">website</span><span class="kw">:</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"My Blog"</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">navbar</span><span class="kw">:</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">left</span><span class="kw">:</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> index.qmd</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">text</span><span class="kw">:</span><span class="at"> Home</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">href</span><span class="kw">:</span><span class="at"> about.qmd</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">text</span><span class="kw">:</span><span class="at"> About</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="テーマ変更" class="level3">
+<h3 class="anchored" data-anchor-id="テーマ変更">テーマ変更</h3>
+<p><code>_quarto.yml</code>の<code>format.html.theme</code>を変更:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">theme</span><span class="kw">:</span><span class="at"> cosmo</span><span class="co">    # 他に: flatly, litera, minty, pulse, sandstone, simplex, solar, united, lumen, morph, journal, yeti, zephyr</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+</section>
+<section id="ai-assistant-ollama" class="level2">
+<h2 class="anchored" data-anchor-id="ai-assistant-ollama">AI Assistant (Ollama)</h2>
+<p>Ollama 설치済みの場合、記事作成をAI协助できます。</p>
+<p><strong>URL</strong>: http://127.0.0.1:8765/ollama</p>
+<section id="ollama-설치方法" class="level3">
+<h3 class="anchored" data-anchor-id="ollama-설치方法">Ollama 설치方法</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install ollama</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 起動</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> serve</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co"># モデルダウンロード (例: llama3)</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="ex">ollama</span> pull llama3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="使用方法" class="level3">
+<h3 class="anchored" data-anchor-id="使用方法">使用方法</h3>
+<ol type="1">
+<li>「🤖 Ollama」メニューを開く</li>
+<li>モデルを選択 (llama3, mistral, codellama等)</li>
+<li>プロンプトを入力 → Send</li>
+<li>返答案を「📥 Insert to Editor」でエディタに挿入</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="ファイル構成" class="level2">
+<h2 class="anchored" data-anchor-id="ファイル構成">ファイル構成</h2>
+<pre><code>quarto-cms-pe/
+├── content/           # 記事ファイル (*.qmd)
+│   ├── index.qmd
+│   └── my-post.qmd
+├── assets/            # 画像などの静的ファイル
+├── _site/            # 生成されたHTML (自動生成)
+├── _quarto.yml       # サイト設定
+└── tools/
+    └── streamlit_editor.py  # CMSアプリ</code></pre>
+<hr>
+</section>
+<section id="トラブルシューティング" class="level2">
+<h2 class="anchored" data-anchor-id="トラブルシューティング">トラブルシューティング</h2>
+<section id="q-エディタが開かない" class="level3">
+<h3 class="anchored" data-anchor-id="q-エディタが開かない">Q: エディタが開かない</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># ポート確認</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="ex">lsof</span> <span class="at">-i</span> :8765</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="ex">lsof</span> <span class="at">-i</span> :8501</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="co"># プロセスをkill</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">kill</span> <span class="at">-9</span> <span class="op">&lt;</span>PID<span class="op">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="q-quarto-command-not-found" class="level3">
+<h3 class="anchored" data-anchor-id="q-quarto-command-not-found">Q: 「quarto: command not found」</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># macOS</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="ex">brew</span> install quarto</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># または</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-LO</span> https://quarto.org/download/latest/quarto-mac.pkg</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="ex">open</span> quarto-mac.pkg</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="q-lexicalエディタが白画面" class="level3">
+<h3 class="anchored" data-anchor-id="q-lexicalエディタが白画面">Q: Lexicalエディタが白画面</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Lexicalを再ビルド</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tools/lexical_frontend</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span> <span class="at">-rf</span> node_modules package-lock.json</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> install</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="q-github-pagesに公開されない" class="level3">
+<h3 class="anchored" data-anchor-id="q-github-pagesに公開されない">Q: GitHub Pagesに公開されない</h3>
+<ol type="1">
+<li>GitHubリポジトリ → Settings → Pages → Sourceが<code>gh-pages</code>になっているか確認</li>
+<li>GitHub Actionsのログを確認 (リポジトリ → Actionsタブ)</li>
+</ol>
+</section>
+<section id="q-画像が表示されない" class="level3">
+<h3 class="anchored" data-anchor-id="q-画像が表示されない">Q: 画像が表示されない</h3>
+<ol type="1">
+<li>画像が<code>assets/</code>フォルダにあるか確認</li>
+<li>パスが<code>/assets/filename.jpg</code>になっているか確認</li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="コマンド早見表" class="level2">
+<h2 class="anchored" data-anchor-id="コマンド早見表">コマンド早見表</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>操作</th>
+<th>コマンド</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>起動</td>
+<td><code>bash tools/run_editor.sh</code></td>
+</tr>
+<tr class="even">
+<td>ビルド</td>
+<td><code>quarto render</code></td>
+</tr>
+<tr class="odd">
+<td>公開</td>
+<td><code>quarto publish gh-pages</code></td>
+</tr>
+<tr class="even">
+<td>停止</td>
+<td><code>Ctrl+C</code></td>
+</tr>
+<tr class="odd">
+<td>Lexical再ビルド</td>
+<td><code>cd tools/lexical_frontend &amp;&amp; npm run build</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="セキュリティ注意" class="level2">
+<h2 class="anchored" data-anchor-id="セキュリティ注意">セキュリティ注意</h2>
+<ul>
+<li>このCMSは<strong>ローカル開発用</strong>です</li>
+<li>ネットワークに公開する場合は認証を追加してください</li>
+<li>機密情報を.envファイルで管理し、コミットしない</li>
+</ul>
+<hr>
+</section>
+<section id="サポート" class="level2">
+<h2 class="anchored" data-anchor-id="サポート">サポート</h2>
+<p>問題が発生した場合は:</p>
+<ol type="1">
+<li><a href="DEV-MEMO.md">DEV-MEMO.md</a> - 開発者向け技術メモ</li>
+<li><a href="PLAN_quarto-lexical-pe.md">PLAN_quarto-lexical-pe.md</a> - 設計・実装計画</li>
+<li>GitHub Issues - バグ報告・機能リクエスト</li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
