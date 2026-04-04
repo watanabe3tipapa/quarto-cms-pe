@@ -1,10 +1,38 @@
 [
   {
-    "objectID": "content/test4.html",
-    "href": "content/test4.html",
-    "title": "Test 4",
+    "objectID": "RECORDING.html",
+    "href": "RECORDING.html",
+    "title": "録画方法",
     "section": "",
-    "text": "Test 4"
+    "text": "録画開始: Cmd + Shift + 5\n範囲選択 → 「選択した範囲を録音」\n録画ボタン をクリック\nブラウザで操作を録画 (下記参照)\n録画停止: Cmd + Shift + 5 → 「停止ボタン」\n~/Movies/ に .mov ファイルとして保存\n\n\n\n\n\nQuickTime Player を開く\n「ファイル」→「新規画面録画」⌃⌘N\n録画ボタンクリック\n範囲を選択して録画\n保存先を選択\n\n\n\n\n\n\nbash tools/run_editor.sh\n# → http://127.0.0.1:8765\n\n\n\nbash tools/run_editor.sh\n# → http://127.0.0.1:8765/editor/new\n\n\n\nbash tools/run_editor.sh\n# → http://127.0.0.1:8501\n\n\n\n\n\n画面録画を始める前に、エディタを先に開いておく\nLexicalエディタのRich Text編集 → Markdown保存のフローがおすすめ\n画面内に収まるようブラウザウィンドウを適度にリサイズ"
+  },
+  {
+    "objectID": "RECORDING.html#方法1-macos-標準機能-推奨",
+    "href": "RECORDING.html#方法1-macos-標準機能-推奨",
+    "title": "録画方法",
+    "section": "",
+    "text": "録画開始: Cmd + Shift + 5\n範囲選択 → 「選択した範囲を録音」\n録画ボタン をクリック\nブラウザで操作を録画 (下記参照)\n録画停止: Cmd + Shift + 5 → 「停止ボタン」\n~/Movies/ に .mov ファイルとして保存"
+  },
+  {
+    "objectID": "RECORDING.html#方法2-quicktime-player",
+    "href": "RECORDING.html#方法2-quicktime-player",
+    "title": "録画方法",
+    "section": "",
+    "text": "QuickTime Player を開く\n「ファイル」→「新規画面録画」⌃⌘N\n録画ボタンクリック\n範囲を選択して録画\n保存先を選択"
+  },
+  {
+    "objectID": "RECORDING.html#録画対象",
+    "href": "RECORDING.html#録画対象",
+    "title": "録画方法",
+    "section": "",
+    "text": "bash tools/run_editor.sh\n# → http://127.0.0.1:8765\n\n\n\nbash tools/run_editor.sh\n# → http://127.0.0.1:8765/editor/new\n\n\n\nbash tools/run_editor.sh\n# → http://127.0.0.1:8501"
+  },
+  {
+    "objectID": "RECORDING.html#録画tips",
+    "href": "RECORDING.html#録画tips",
+    "title": "録画方法",
+    "section": "",
+    "text": "画面録画を始める前に、エディタを先に開いておく\nLexicalエディタのRich Text編集 → Markdown保存のフローがおすすめ\n画面内に収まるようブラウザウィンドウを適度にリサイズ"
   },
   {
     "objectID": "content/my-post.html",
@@ -14,11 +42,18 @@
     "text": "Hello World\nThis is a test."
   },
   {
-    "objectID": "content/test3.html",
-    "href": "content/test3.html",
-    "title": "Test 3",
+    "objectID": "content/index.html",
+    "href": "content/index.html",
+    "title": "Welcome",
     "section": "",
-    "text": "Test 3"
+    "text": "Hello from Quarto\nThis is a sample Quarto document."
+  },
+  {
+    "objectID": "content/test4.html",
+    "href": "content/test4.html",
+    "title": "Test 4",
+    "section": "",
+    "text": "Test 4"
   },
   {
     "objectID": "USAGE.html",
@@ -126,39 +161,18 @@
     "text": "問題が発生した場合は:\n\nDEV-MEMO.md - 開発者向け技術メモ\nPLAN_quarto-lexical-pe.md - 設計・実装計画\nGitHub Issues - バグ報告・機能リクエスト"
   },
   {
-    "objectID": "RECORDING.html",
-    "href": "RECORDING.html",
-    "title": "録画方法",
+    "objectID": "content/test3.html",
+    "href": "content/test3.html",
+    "title": "Test 3",
     "section": "",
-    "text": "録画開始: Cmd + Shift + 5\n範囲選択 → 「選択した範囲を録音」\n録画ボタン をクリック\nブラウザで操作を録画 (下記参照)\n録画停止: Cmd + Shift + 5 → 「停止ボタン」\n~/Movies/ に .mov ファイルとして保存\n\n\n\n\n\nQuickTime Player を開く\n「ファイル」→「新規画面録画」⌃⌘N\n録画ボタンクリック\n範囲を選択して録画\n保存先を選択\n\n\n\n\n\n\nbash tools/run_editor.sh\n# → http://127.0.0.1:8765\n\n\n\nbash tools/run_editor.sh\n# → http://127.0.0.1:8765/editor/new\n\n\n\nbash tools/run_editor.sh\n# → http://127.0.0.1:8501\n\n\n\n\n\n画面録画を始める前に、エディタを先に開いておく\nLexicalエディタのRich Text編集 → Markdown保存のフローがおすすめ\n画面内に収まるようブラウザウィンドウを適度にリサイズ"
+    "text": "Test 3"
   },
   {
-    "objectID": "RECORDING.html#方法1-macos-標準機能-推奨",
-    "href": "RECORDING.html#方法1-macos-標準機能-推奨",
-    "title": "録画方法",
+    "objectID": "content/new-post.html",
+    "href": "content/new-post.html",
+    "title": "TEST - Quarto CMS",
     "section": "",
-    "text": "録画開始: Cmd + Shift + 5\n範囲選択 → 「選択した範囲を録音」\n録画ボタン をクリック\nブラウザで操作を録画 (下記参照)\n録画停止: Cmd + Shift + 5 → 「停止ボタン」\n~/Movies/ に .mov ファイルとして保存"
-  },
-  {
-    "objectID": "RECORDING.html#方法2-quicktime-player",
-    "href": "RECORDING.html#方法2-quicktime-player",
-    "title": "録画方法",
-    "section": "",
-    "text": "QuickTime Player を開く\n「ファイル」→「新規画面録画」⌃⌘N\n録画ボタンクリック\n範囲を選択して録画\n保存先を選択"
-  },
-  {
-    "objectID": "RECORDING.html#録画対象",
-    "href": "RECORDING.html#録画対象",
-    "title": "録画方法",
-    "section": "",
-    "text": "bash tools/run_editor.sh\n# → http://127.0.0.1:8765\n\n\n\nbash tools/run_editor.sh\n# → http://127.0.0.1:8765/editor/new\n\n\n\nbash tools/run_editor.sh\n# → http://127.0.0.1:8501"
-  },
-  {
-    "objectID": "RECORDING.html#録画tips",
-    "href": "RECORDING.html#録画tips",
-    "title": "録画方法",
-    "section": "",
-    "text": "画面録画を始める前に、エディタを先に開いておく\nLexicalエディタのRich Text編集 → Markdown保存のフローがおすすめ\n画面内に収まるようブラウザウィンドウを適度にリサイズ"
+    "text": "TEST - Quarto CMS\npush"
   },
   {
     "objectID": "index.html",
@@ -173,19 +187,5 @@
     "title": "My Quarto Site",
     "section": "",
     "text": "Edit content in content/ folder using the Streamlit editor\nRun quarto render to build locally\nPush to main to deploy to GitHub Pages"
-  },
-  {
-    "objectID": "content/new-post.html",
-    "href": "content/new-post.html",
-    "title": "Quarto Site",
-    "section": "",
-    "text": "テスト"
-  },
-  {
-    "objectID": "content/index.html",
-    "href": "content/index.html",
-    "title": "Welcome",
-    "section": "",
-    "text": "Hello from Quarto\nThis is a sample Quarto document."
   }
 ]
