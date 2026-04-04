@@ -1,0 +1,8 @@
+---
+title: "Welcome"
+date: 2026-03-28
+---
+
+# Hello from Quarto
+
+This is a sample Quarto document.

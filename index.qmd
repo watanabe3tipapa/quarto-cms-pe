@@ -1,0 +1,13 @@
+---
+title: "My Quarto Site"
+---
+
+# Welcome
+
+This site is generated with Quarto.
+
+## Getting Started
+
+1. Edit content in `content/` folder using the Streamlit editor
+2. Run `quarto render` to build locally
+3. Push to main to deploy to GitHub Pages

@@ -1,0 +1,6 @@
+streamlit
+python-frontmatter
+markdown
+GitPython
+flask
+jinja2
