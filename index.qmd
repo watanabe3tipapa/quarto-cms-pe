@@ -11,9 +11,8 @@ format:
 <div class="lp2-masthead__inner">
 <span class="lp2-brand">Quarto CMS PE</span>
 <nav class="lp2-navlinks" aria-label="主要ナビゲーション">
-<a href="http://127.0.0.1:8765/">エディタ</a>
-<a href="http://127.0.0.1:8765/editor/new">Lexical</a>
-<a href="http://127.0.0.1:8501/">ダッシュボード</a>
+<a href="USAGE.md">使い方</a>
+<a href="https://github.com/watanabe3tipapa/quarto-cms-pe">GitHub</a>
 <a href="content/chronology.html">クロノロジー</a>
 </nav>
 <span class="lp2-tag">v0.1.1 · Quarto + Lexical</span>
@@ -32,7 +31,7 @@ FlaskエディタとStreamlitダッシュボードを同梱し、書くところ
 </p>
 
 <div class="lp2-cta">
-<a class="lp2-btn lp2-btn--primary" href="http://127.0.0.1:8765/">エディタを開く →</a>
+<a class="lp2-btn lp2-btn--primary" href="https://github.com/watanabe3tipapa/quarto-cms-pe">GitHubリポジトリ →</a>
 <a class="lp2-btn lp2-btn--outline" href="content/chronology.qmd">クロノロジー</a>
 </div>
 
@@ -52,7 +51,7 @@ FlaskエディタとStreamlitダッシュボードを同梱し、書くところ
 <span class="lp2-pipe-arrow">→</span>
 <span class="lp2-pipe-step">_site/</span>
 <span class="lp2-pipe-arrow">→</span>
-<span class="lp2-pipe-step">GitHub Pages / VM-web-sv</span>
+<span class="lp2-pipe-step">GitHub Pages</span>
 </div>
 
 <section class="lp2-section">
@@ -64,7 +63,7 @@ FlaskエディタとStreamlitダッシュボードを同梱し、書くところ
 <strong>SAVE</strong>
 <p>保存すると `content/*.qmd` へMarkdownで保存します。</p>
 <strong>PUBLISH</strong>
-<p>pushするとGitHub Pagesへ公開します。試験用にはVM-web-svへも配信します。</p>
+<p>pushするとGitHub Pagesへ公開します。</p>
 </div>
 </section>
 
@@ -99,7 +98,7 @@ FlaskエディタとStreamlitダッシュボードを同梱し、書くところ
 <article class="lp2-card">
 <p class="lp2-card__label">PUBLISH</p>
 <h3>公開する</h3>
-<p>pushするとGitHub ActionsがGitHub Pagesへ自動デプロイします。試験用にはVM-web-svへも配信します。</p>
+<p>pushするとGitHub ActionsがGitHub Pagesへ自動デプロイします。</p>
 </article>
 </div>
 </section>
@@ -111,17 +110,15 @@ FlaskエディタとStreamlitダッシュボードを同梱し、書くところ
 <li><span class="lp2-step-num">1</span><div><h3>起動する</h3><p><code>bash tools/run_editor.sh</code> でエディタとダッシュボードを起動します。</p></div></li>
 <li><span class="lp2-step-num">2</span><div><h3>書く</h3><p>FlaskエディタまたはLexicalエディタで記事を作成・編集します。</p></div></li>
 <li><span class="lp2-step-num">3</span><div><h3>保存する</h3><p>保存すると `content/*.qmd` にMarkdownで保存します。</p></div></li>
-<li><span class="lp2-step-num">4</span><div><h3>公開する</h3><p>pushするとGitHub Pagesへ公開します。手元で確かめる場合はVM-web-svへ配信します。</p></div></li>
+<li><span class="lp2-step-num">4</span><div><h3>公開する</h3><p>pushするとGitHub Pagesへ公開します。</p></div></li>
 </ol>
-<pre><code>$ bash tools/run_editor.sh
-# Flaskエディタ: http://127.0.0.1:8765/
-# Streamlitダッシュボード: http://127.0.0.1:8501/</code></pre>
+<pre><code>$ bash tools/run_editor.sh</code></pre>
 </section>
 
 <section class="lp2-section">
 <h2>姉妹ツールとの連携</h2>
 <div class="lp2-panel">
-<p>投稿一覧の「✏️ PE」リンクから、記事を Quarto Editor PE で開いて編集・コミットできます。「Publish to VM-web-sv (test)」ボタンからは、ビルド済みサイトを Docker Sandboxes 上のVM-web-svで配信し、`http://127.0.0.1:48173/` で確認します。</p>
+<p>投稿一覧の「✏️ PE」リンクから、記事を Quarto Editor PE で開いて編集・コミットできます。</p>
 <p>詳しい手順は <a href="USAGE.md">使い方ガイド（USAGE）</a> を参照してください。姉妹ツール群の開発履歴は <a href="content/chronology.qmd">クロノロジー</a> にまとめます。</p>
 </div>
 </section>
