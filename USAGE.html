@@ -181,6 +181,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#ローカルプレビュー" id="toc-ローカルプレビュー" class="nav-link" data-scroll-target="#ローカルプレビュー">ローカルプレビュー</a></li>
   <li><a href="#自動デプロイ-おすすめ" id="toc-自動デプロイ-おすすめ" class="nav-link" data-scroll-target="#自動デプロイ-おすすめ">自動デプロイ (おすすめ)</a></li>
+  <li><a href="#vm-web-svへ公開する試験用" id="toc-vm-web-svへ公開する試験用" class="nav-link" data-scroll-target="#vm-web-svへ公開する試験用">VM-web-svへ公開する（試験用）</a></li>
+  <li><a href="#quarto-editor-peで開く" id="toc-quarto-editor-peで開く" class="nav-link" data-scroll-target="#quarto-editor-peで開く">Quarto Editor PEで開く</a></li>
   </ul></li>
   <li><a href="#設定変更" id="toc-設定変更" class="nav-link" data-scroll-target="#設定変更">設定変更</a>
   <ul class="collapse">
@@ -483,6 +485,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"Update content"</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin main</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>数分後、 https://<username>.github.io/quarto-cms-pe で公開します。</username></p>
+</section>
+<section id="vm-web-svへ公開する試験用" class="level3">
+<h3 class="anchored" data-anchor-id="vm-web-svへ公開する試験用">VM-web-svへ公開する（試験用）</h3>
+<p>Flaskエディタの「Publish to VM-web-sv (test)」ボタン、またはStreamlitダッシュボードの「VM-web-svへ公開」ボタンから、ビルド済みサイトを Docker Sandboxes 上のWebサーバー VM-web-sv で配信します。</p>
+<ol type="1">
+<li>CMSが <code>quarto render</code> で <code>_site/</code> を生成します。</li>
+<li>成果物を <code>~/vm-web-sv/site/</code> へコピーし、VM内で <code>dist/</code> へビルドします。</li>
+<li>VM内のWebサーバーを起動し直し、ポートを公開します。</li>
+</ol>
+<p>完了すると <code>http://127.0.0.1:48173/</code> を開きます。事前に <code>sbx login</code> と <code>sbx policy init balanced</code> を実行してください。<code>sbx</code> が無い場合はエラーを表示します。</p>
+</section>
+<section id="quarto-editor-peで開く" class="level3">
+<h3 class="anchored" data-anchor-id="quarto-editor-peで開く">Quarto Editor PEで開く</h3>
+<p>Flaskエディタの投稿一覧で「✏️ PE」をクリックすると、その記事を Quarto Editor PE（Web版）で開きます。GitHub上の <code>content/&lt;slug&gt;.qmd</code> をディープリンクで取り込み、そのまま編集・コミットできます。</p>
 <hr>
 </section>
 </section>
