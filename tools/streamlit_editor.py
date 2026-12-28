@@ -6,7 +6,9 @@ import subprocess
 import threading
 from flask import Flask, request, jsonify, send_from_directory, redirect
 import datetime
+import shutil
 import webbrowser
+from urllib.parse import quote
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 CONTENT_DIR = BASE_DIR / "content"
@@ -14,6 +16,78 @@ STATIC_DIR = BASE_DIR / "app" / "static"
 CONTENT_DIR.mkdir(exist_ok=True)
 
 flask_app = Flask("editor_server", static_folder=str(STATIC_DIR))
+
+VM_WEB_SV_DIR = Path.home() / "vm-web-sv"
+VM_WEB_SV_URL = "http://127.0.0.1:48173/"
+VM_WEB_SV_BUILD_PY = (
+    "import shutil\n"
+    "from pathlib import Path\n\n"
+    "root = Path(__file__).resolve().parent\n"
+    "site = root / 'site'\n"
+    "dist = root / 'dist'\n"
+    "if dist.exists():\n"
+    "    shutil.rmtree(dist)\n"
+    "shutil.copytree(site, dist)\n"
+    "print('built vm-web-sv dist')\n"
+)
+VM_WEB_SV_RESTART_SCRIPT = (
+    "if [ -f /tmp/vm-web-sv.pid ]; then kill $(cat /tmp/vm-web-sv.pid) 2>/dev/null || true; sleep 1; fi; "
+    "nohup python3 -m http.server 8000 --directory dist >/tmp/vm-web-sv-server.log 2>&1 & "
+    "echo $! > /tmp/vm-web-sv.pid; sleep 1; curl -fs http://127.0.0.1:8000/ >/dev/null"
+)
+
+
+def editor_pe_url(post: str) -> str:
+    file_param = quote(f"content/{post}.qmd", safe="/")
+    return (
+        "https://quarto-editor-pe.vercel.app/editor"
+        f"?repo=watanabe3tipapa/quarto-cms-pe&file={file_param}&ref=main"
+    )
+
+
+def _run_cmd(cmd, cwd=None):
+    result = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout).strip()[:800]
+        raise RuntimeError(detail or f"command failed: {cmd[:3]}")
+    return result
+
+
+def publish_to_vm_web_sv() -> str:
+    _run_cmd(["quarto", "render"], cwd=str(BASE_DIR))
+    site_src = BASE_DIR / "_site"
+    if not site_src.exists():
+        raise RuntimeError("quarto render の出力 (_site/) が見つかりません")
+    VM_WEB_SV_DIR.mkdir(parents=True, exist_ok=True)
+    dest_site = VM_WEB_SV_DIR / "site"
+    if dest_site.exists():
+        shutil.rmtree(dest_site)
+    shutil.copytree(site_src, dest_site)
+    (VM_WEB_SV_DIR / "build.py").write_text(VM_WEB_SV_BUILD_PY, encoding="utf-8")
+    ws = str(VM_WEB_SV_DIR)
+    ls = _run_cmd(["sbx", "ls"])
+    if "VM-web-sv" not in ls.stdout:
+        _run_cmd(["sbx", "--no-input", "create", "--name", "VM-web-sv", "opencode", ws])
+    check = subprocess.run(
+        ["sbx", "exec", "--no-progress", "VM-web-sv", "python3", "--version"],
+        capture_output=True, text=True,
+    )
+    if check.returncode != 0:
+        _run_cmd(["sbx", "exec", "--no-progress", "VM-web-sv", "sh", "-lc",
+                  "sudo -n apt-get update -qq && sudo -n apt-get install -y -qq python3"])
+    _run_cmd(["sbx", "exec", "--no-progress", "-w", ws, "VM-web-sv", "python3", "build.py"])
+    _run_cmd(["sbx", "exec", "--no-progress", "-w", ws, "VM-web-sv", "sh", "-lc", VM_WEB_SV_RESTART_SCRIPT])
+    _run_cmd(["sbx", "port", "publish", "VM-web-sv", "48173:8000"])
+    return VM_WEB_SV_URL
+
+
+@flask_app.route("/publish-vm", methods=["POST"])
+def publish_vm():
+    try:
+        url = publish_to_vm_web_sv()
+        return jsonify(ok=True, url=url)
+    except Exception as e:
+        return jsonify(ok=False, error=str(e)), 500
 
 
 @flask_app.route("/")
@@ -53,7 +127,11 @@ def index():
                             <li><a href="/editor/new">+ New Post</a></li>
     """
     for post in posts:
-        html += f'<li><a href="/editor/{post}">{post}</a></li>'
+        html += (
+            f'<li><a href="/editor/{post}">{post}</a> '
+            f'<a href="{editor_pe_url(post)}" target="_blank" rel="noopener" '
+            f'title="Quarto Editor PEで開く">✏️ PE</a></li>'
+        )
 
     html += """
                         </ul>
@@ -100,6 +178,10 @@ def index():
                         <div id="status-publish">
                             <span class="status-lamp status-idle" id="lamp-publish"></span>
                             <button onclick="publish()" class="btn btn-success btn-sm btn-action">Push (Publish)</button>
+                        </div>
+                        <div id="status-vm">
+                            <span class="status-lamp status-idle" id="lamp-vm"></span>
+                            <button onclick="publishVm()" class="btn btn-info btn-sm btn-action">Publish to VM-web-sv (test)</button>
                         </div>
                         <hr>
                         <div id="status-msg" style="font-size:12px;color:#666;"></div>
@@ -151,6 +233,21 @@ def index():
                         }
                     })
                     .catch(e => setError('publish', e.message));
+            }
+
+            function publishVm() {
+                setRunning('vm');
+                fetch('/publish-vm', {method: 'POST'})
+                    .then(r => r.json().then(d => ({ok: r.ok, d: d})))
+                    .then(({ok, d}) => {
+                        if (ok && d.url) {
+                            setSuccess('vm', 'Published: ' + d.url);
+                            window.open(d.url, '_blank');
+                        } else {
+                            setError('vm', (d && d.error) || 'Publish failed');
+                        }
+                    })
+                    .catch(e => setError('vm', e.message));
             }
         </script>
     </body>
@@ -874,3 +971,12 @@ for item, path in tree_data:
                     webbrowser.open(f"http://127.0.0.1:8765/editor/{path.stem}")
     else:
         st.markdown(f"**{item}**")
+
+st.divider()
+if st.button("VM-web-svへ公開（試験用・sbx）"):
+    try:
+        vm_url = publish_to_vm_web_sv()
+        st.success(f"公開しました: {vm_url}")
+        st.link_button("VM-web-sv を開く", vm_url)
+    except Exception as e:
+        st.error(f"VM-web-svへの公開に失敗しました: {e}")

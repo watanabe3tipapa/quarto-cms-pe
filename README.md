@@ -53,6 +53,9 @@ bash tools/run_editor.sh
 2. Save → `content/*.qmd` にMarkdown保存
 3. Quarto Render → `_site/` にHTML生成
 4. Push → GitHub Pagesに自動デプロイ
+5. VM-web-svへ公開（試験用） → Docker Sandboxes上のVM-web-svで配信し、`http://127.0.0.1:48173/` で確認します
+
+投稿一覧の「✏️ PE」リンクから、記事を Quarto Editor PE で開いて編集・コミットできます。
 
 ## デプロイ
 

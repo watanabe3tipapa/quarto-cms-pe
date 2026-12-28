@@ -207,6 +207,20 @@ git push origin main
 
 数分後、 https://<username>.github.io/quarto-cms-pe で公開します。
 
+### VM-web-svへ公開する（試験用）
+
+Flaskエディタの「Publish to VM-web-sv (test)」ボタン、またはStreamlitダッシュボードの「VM-web-svへ公開」ボタンから、ビルド済みサイトを Docker Sandboxes 上のWebサーバー VM-web-sv で配信します。
+
+1. CMSが `quarto render` で `_site/` を生成します。
+2. 成果物を `~/vm-web-sv/site/` へコピーし、VM内で `dist/` へビルドします。
+3. VM内のWebサーバーを起動し直し、ポートを公開します。
+
+完了すると `http://127.0.0.1:48173/` を開きます。事前に `sbx login` と `sbx policy init balanced` を実行してください。`sbx` が無い場合はエラーを表示します。
+
+### Quarto Editor PEで開く
+
+Flaskエディタの投稿一覧で「✏️ PE」をクリックすると、その記事を Quarto Editor PE（Web版）で開きます。GitHub上の `content/<slug>.qmd` をディープリンクで取り込み、そのまま編集・コミットできます。
+
 ---
 
 ## 設定変更
