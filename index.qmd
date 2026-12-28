@@ -14,4 +14,4 @@ Quartoで静的サイトを生成し、Lexicalリッチテキストエディタ�
 3. Flaskエディタ（http://127.0.0.1:8765/）またはLexicalエディタ（http://127.0.0.1:8765/editor/new）で記事を作成・編集します。
 4. 保存すると `content/*.qmd` にMarkdownで保存します。`quarto render` で `_site/` にHTMLを生成し、pushするとGitHub Pagesへ公開します。
 
-詳しい手順は [USAGE.md](USAGE.md) を参照してください。
+詳しい手順は [USAGE.md](USAGE.md) を参照してください。姉妹ツール群の開発履歴は [クロノロジー](content/chronology.qmd) にまとめます。

@@ -1,0 +1,71 @@
+---
+title: "Quarto Editor PE 群クロノロジー"
+date: 2026-12-28
+---
+
+# Quarto Editor PE 群クロノロジー
+
+姉妹ツール群（Quarto Editor PE / Quarto CMS PE / quarto-plus / quarto-pe / quarto-dsh）の開発履歴を時系列で記録します。各ツールの詳細な記録の正本はそれぞれのリポジトリの DEV-MEMO と CHANGELOG であり、このページは横断俯瞰の索引として機能します。
+
+新しい節目が生まれるたびに、この表へ1行追記します。
+
+| 日付 | ツール | 節目 |
+|---|---|---|
+| 2026-04-04 | quarto-cms-pe | Initial commit（Quarto CMS with Lexical editor） |
+| 2026-08-12 | quarto-plus | Phase 12–14：CI更新、editor export/import、検索検証、adocテーマ統一 |
+| 2026-08-13 | quarto-plus | Phase 15–16：テンプレートライブラリ再編、v0.3.0 |
+| 2026-08-15 | quarto-dsh | v0.1.0〜v0.1.2 |
+| 2026-08-17 | quarto-dsh | v0.1.3〜v0.1.4 |
+| 2026-09-01 | quarto-plus | Phase 17–18：静的ダッシュボード雛形とパイプライン支援、v0.3.2 |
+| 2026-09-23 | quarto-plus | Phase 19–20、v0.3.3：Colabガイド＋ノートブック雛形、LPとREADMEの刷新 |
+| 2026-11-11 | Quarto Editor PE | v0.7.0：Apple Intelligence統合、選択範囲編集と差分プレビュー、チャットストリーミング |
+| 2026-11-12 | Quarto Editor PE | v0.7.1〜v0.7.2：LPとクイックガイドの刷新、クリアボタン、QMDのColabガイドとテンプレート集、共通プローブへ集約 |
+| 2026-12-13 | Quarto Editor PE | v0.7.3：セマンティックプレビュー、Linked Dataテンプレート24件、OKFバンドルのグラフ出力、Cloudflare Pagesへのミラー公開 |
+| 2026-12-14 | Quarto Editor PE | v0.7.4：堅牢化（エラーハンドリング・タイムアウト・preview iframe sandbox化）とヘルプ機能の強化 |
+| 2026-12-14 | Quarto Editor PE | v0.7.5：DashboardプレビューとAI Assistを使用可能なときだけ表示し、実機検証の不具合を是正 |
+| 2026-12-14 | Quarto Editor PE | v0.7.6：アプリ内リンクがデスクトップ版で開かない問題を修正 |
+| 2026-12-14 | Quarto Editor PE | v0.7.7：ColabメニューからローカルAPIサーバーを起動・停止できるようにした |
+| 2026-12-14 | Quarto Editor PE | v0.7.8：Colabテンプレートを11種へ拡充し、graph-tutorialへの導線とEBPM系テンプレートを追加 |
+| 2026-12-14 | Quarto Editor PE | v0.7.9：Pythonセルを含むDashboardが描画できない問題を修正（アプリ専用Python環境を検出してQuartoへ渡す） |
+| 2026-12-14 | Quarto Editor PE | v0.7.10：Colab連携の失敗表示を改善し、セッション切断時の自動復旧を追加 |
+| 2026-12-14 | Quarto Editor PE | v0.7.11：Webサイトテンプレート5種と複数ページデプロイを追加し、Colabテンプレート11種を通し実行して点検 |
+| 2026-12-16 | Quarto Editor PE | v0.7.12：okf-seedling上流の検証とディープリンク（GitHubから開いて編集・コミット）、「レンダリング」ビューを追加 |
+| 2026-12-16 | Quarto Editor PE | v0.7.13：MDV形式（`.mdv`）に対応し、ブラウザ内レンダリング・HTML出力・デプロイ・テンプレートを用意 |
+| 2026-12-16 | Quarto Editor PE | v0.7.14：姉妹プロジェクトとの相関を整理し、quarto-plusの雛形46種を同梱 |
+| 2026-12-17 | Quarto Editor PE | v0.7.15〜v0.7.16：OKF seedling v0.5.1追随とLPへの技術スタック表の追加を取り込み |
+| 2026-12-17 | Quarto Editor PE | v0.7.17：LPを再構成し、実画面スクリーンショットとPE（Personal Edition）の定義、デスクトップ版のローカルビルド推奨を明記 |
+| 2026-12-19 | Quarto Editor PE | v0.7.18：MLXプロバイダ、作文ツール風の選択アクションバー、OpenCodeコンソール起動、対話LP、サーバーPNA対応 |
+| 2026-12-19 | Quarto Editor PE | v0.7.19：Tutorial Navigate（自動進行・進捗保存・再開案内・つまずきヒント）と学習用テンプレート5種 |
+| 2026-12-19 | Quarto Editor PE | v0.7.20：OpenCodeをアプリ内パネルから実行（`opencode run`） |
+| 2026-12-19 | Quarto Editor PE | v0.7.21：モデル一覧からの選択、作業ディレクトリのプリセット、ヘッダーのOpenCodeボタン、MLXサーバー起動ボタン |
+| 2026-12-21 | Quarto Editor PE | v0.7.22：Mermaid 13.0.0の適用とテンプレート図の検証、LPへのブランド画像再導入と構成再編 |
+| 2026-12-21 | Quarto Editor PE | v0.7.23：モデル選択の徹底（常時選択式）とパネル設定の記憶（前回選択の復元） |
+| 2026-12-21 | Quarto Editor PE | v0.7.24：OpenCodeパネル実行のDocker Sandboxes化、LPテキストの能動態化、MLXサーバー起動ボタンの回収 |
+| 2026-12-21 | Quarto Editor PE | v0.7.25：試験用デプロイ先 VM-web-sv（sbx上のWebサーバー）を新設 |
+| 2026-12-22 | Quarto Editor PE | v0.7.26：LPとクイックガイドの不具合是正、デスクトップ版ダウンロードのネイティブダイアログ化、quarto-plus同期の自動化 |
+| 2026-12-22 | quarto-plus | v0.3.4：LPデザインをQuarto Editor PEへ寄せ、サイト全体のテーマも統一 |
+| 2026-12-22 | quarto-dsh | Brothers頁の版数・件数を是正し、テーマをQuarto Editor PEのデザインへ寄せる |
+| 2026-12-23 | quarto-pe | v0.0.9：リファレンス基盤を整備（README日英・行動規範・セキュリティ方針・CHANGELOG） |
+| 2026-12-28 | quarto-cms-pe | 記録スクリプトの構文エラーと誤字を直し、ドキュメントを是正 |
+| 2026-12-28 | quarto-cms-pe | Quarto Editor PE連携を実装（ディープリンクで開く／VM-web-svへ公開）し、E2Eで確認 |
+| 2026-12-28 | 姉妹ツール横断 | 全リポジトリを機能点検し、ドキュメントの能動態化と横断整合チェック（`check:sisters`）を新設 |
+| 2026-12-28 | quarto-plus | パイプラインを通し検証（ホスト／sbx VM両方で`build:all`成功）し、前提条件（Node 22等）を是正 |
+| 2026-12-28 | quarto-cms-pe | 本クロノロジー頁を設置し、姉妹群の時系列記録の置き場所として位置付けた |
+
+## 役割分担
+
+| ツール | 担う役割 |
+|---|---|
+| Quarto Editor PE | 書く・描く・公開する器。エディタ、実行、プレビュー、デプロイをひとつの画面に集める |
+| Quarto CMS PE | Lexicalリッチテキストで編集し、Quartoで公開する器。本クロノロジーの置き場所も担う |
+| quarto-plus | 統合する。`.md` / `.qmd` / `.adoc` を検証済みの単一サイトへ正規化・出力する |
+| quarto-pe | 知る。実在キーと記法を公式仕様で体系化したリファレンス |
+| quarto-dsh | 自動化する。検証・レンダリングをハーネス（CLI・Web UI・LSP）で自動化する |
+
+## 記録の正本
+
+- Quarto Editor PE：`DEV-MEMO.md`（設計・検証・リリースの記録）
+- quarto-plus：`DEV-MEMO.md`（Phase記録）
+- quarto-pe：`CHANGELOG.md`
+- quarto-dsh：`DEV-MEMO.md` と `CHANGELOG.md`
+- quarto-cms-pe：本頁（クロノロジー）と `USAGE.md`
