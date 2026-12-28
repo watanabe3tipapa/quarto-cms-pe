@@ -104,6 +104,43 @@ FlaskエディタとStreamlitダッシュボードを同梱し、書くところ
 </section>
 
 <section class="lp2-section">
+<h2>応用編</h2>
+<p>書く・保存する・公開するの基本に慣れたら、表現や体裁を広げる応用に進めます。いずれも同梱のエディタとダッシュボードから行えます。</p>
+<div class="lp2-cards">
+<article class="lp2-card">
+<p class="lp2-card__label">CALLOUT &amp; DIAGRAM</p>
+<h3>図解入りの記事を書く</h3>
+<p>LexicalエディタのCallout / Diagramボタンで、強調したい一文やフロー図の雛形を本文へ差し込めます。保存時はMarkdownに変換されるので、テキストのまま版管理できます。</p>
+<p><a href="content/advanced-callout-diagram.qmd">応用編1の実例を見る →</a></p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">AI ASSIST</p>
+<h3>AIに下書きの相談相手になってもらう</h3>
+<p>Ollamaを導入済みの環境では、AIアシスタントでモデルを選んで文章の相談や推敲を頼み、気に入った回答をエディタへ差し込めます。原稿作業を自分の環境の中で完結させます。</p>
+<p><a href="content/advanced-ai-assist.qmd">応用編2の実例を見る →</a></p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">SITE CONFIG</p>
+<h3>サイト全体の体裁を整える</h3>
+<p>設定画面（⚙️ _quarto.yml）から、サイトタイトルやナビゲーション、テーマ用のCSSを編集して保存できます。記事単位の編集とは別に、公開サイト全体の見た目を仕上げられます。</p>
+<p><a href="content/advanced-site-config.qmd">応用編3の実例を見る →</a></p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">IMAGES</p>
+<h3>画像を載せた記事にする</h3>
+<p>Flaskエディタの画像アップロードで、挿入したい画像を `assets/` に保存できます。外部URLの画像を貼る方法と併せて、素材の置き場所をリポジトリの中で統一できます。</p>
+<p><a href="content/advanced-images.qmd">応用編4の実例を見る →</a></p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">DOCKER SANDBOXES</p>
+<h3>Docker Sandboxesで手元配信を試す</h3>
+<p>公開前の確認として、ビルド済みサイトをDocker Sandboxes上の試験用サーバーで配信し、手元のブラウザで表示を確かめられます。</p>
+<p><a href="content/advanced-docker-sandboxes.qmd">応用編5の実例を見る →</a></p>
+</article>
+</div>
+</section>
+
+<section class="lp2-section">
 <h2>最短ルート</h2>
 <p>はじめての方は、この4ステップから。むずかしい設定はありません。</p>
 <ol class="lp2-steps">

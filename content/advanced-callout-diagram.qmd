@@ -1,0 +1,31 @@
+---
+title: "応用編1: CalloutとDiagramで図解入りの記事を書く"
+date: 2026-12-28
+---
+
+LexicalエディタのCallout / Diagramボタンで差し込まれる雛形が、保存とレンダリング後にどう見えるかの実例です。
+
+## Calloutの例
+
+強調したい一文は、Calloutとして本文から切り出して表示できます。
+
+::: callout
+Callout text here — 雛形は `::: callout` ブロックとしてMarkdownに保存されます。
+:::
+
+## Diagramの例
+
+Diagramボタンは `::: diagram` ブロックの中にMermaid形式の `graph TD` 雛形（`A-->B`）を挿入します。同じ流れをこのサイトではMermaidブロックとして描画すると、公開手順の図として見せられます。
+
+```{mermaid}
+graph TD
+  A["Lexicalで書く"] --> B["保存（content/*.qmd）"]
+  B --> C["quarto render"]
+  C --> D["GitHub Pagesへ公開"]
+```
+
+## 使い分けの目安
+
+- 一文を目立たせたいときはCallout
+- 手順や流れを示したいときはDiagram（Mermaidの `graph TD` 形式で編集）
+- どちらも保存時はMarkdownになるので、テキストのまま版管理できます

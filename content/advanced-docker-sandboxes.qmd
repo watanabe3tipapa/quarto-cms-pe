@@ -1,0 +1,37 @@
+---
+title: "応用編5: Docker Sandboxesで手元配信を試す"
+date: 2026-12-28
+---
+
+本番公開の前に、ビルド済みサイトをDocker Sandboxes上の試験用Webサーバー（VM-web-sv）で配信し、手元のブラウザで表示を確認できます。
+
+## 事前準備
+
+- Docker SandboxesのCLI `sbx` でログインし、ポリシーを初期化しておきます
+
+```bash
+sbx login
+sbx policy init balanced
+```
+
+`sbx` が無い環境ではこの配信は使えません（エラーを表示します）。
+
+## 操作
+
+Flaskエディタの「Publish to VM-web-sv (test)」ボタン、またはStreamlitダッシュボードの「VM-web-svへ公開」ボタンから実行します。内部では次の流れで処理されます。
+
+```{mermaid}
+graph TD
+  A["quarto render"] --> B["_site/ をVM-web-svの作業場へコピー"]
+  B --> C["VM内で dist/ へビルド"]
+  C --> D["VM内でWebサーバーを起動"]
+  D --> E["ポートを公開して手元で確認"]
+```
+
+- 成果物は `~/vm-web-sv/site/` へコピーされ、VM内では `dist/` へビルドされます
+- VM-web-svがまだなければ、作成を試みます
+- 完了すると `http://127.0.0.1:48173/` を開きます（このURLは、操作する自分の機械上での確認用です）
+
+## 注意
+
+これは試験用の手元確認です。実際の公開はpushによるGitHub Pagesへのデプロイで行います。

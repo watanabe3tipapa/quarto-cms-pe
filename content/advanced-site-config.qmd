@@ -1,0 +1,36 @@
+---
+title: "応用編3: サイト全体の体裁を整える"
+date: 2026-12-28
+---
+
+記事ごとの編集とは別に、公開サイト全体のタイトルやナビゲーション、テーマは設定画面（⚙️ `_quarto.yml`）から編集して保存できます。
+
+このサイトの `_quarto.yml` の抜粋です。
+
+```yaml
+website:
+  title: "Quarto CMS PE"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: content/chronology.qmd
+        text: Chronology
+      - href: USAGE.md
+        text: Usage
+
+format:
+  html:
+    theme: cosmo
+    css: [themes/site.css]
+    toc: true
+```
+
+| 設定 | このサイトの例 |
+|---|---|
+| サイトタイトル | Quarto CMS PE |
+| ナビゲーション | Home / Chronology / Usage |
+| テーマ | cosmo + `themes/site.css` |
+| 目次 | 有効（`toc: true`） |
+
+設定を変えたら `quarto render` で再生成し、見た目を確認します。YAMLのインデントを崩すとビルドに失敗するため、変更は小さく分けて確認するのが安全です。
