@@ -3,15 +3,20 @@ project:
   output-dir: _site
 
 website:
-  title: "Quarto Site"
+  title: "Quarto CMS PE"
   navbar:
     left:
       - href: index.qmd
         text: Home
+      - href: content/chronology.qmd
+        text: Chronology
+      - href: USAGE.md
+        text: Usage
 
 format:
   html:
     theme: cosmo
+    css: [themes/site.css]
     toc: true
     code-fold: true
 

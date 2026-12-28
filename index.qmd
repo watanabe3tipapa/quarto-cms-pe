@@ -1,17 +1,133 @@
 ---
 title: "Quarto CMS PE"
 lang: ja
+format:
+  html:
+    toc: false
+    css: [themes/lp.css]
 ---
 
-# Quarto CMS PE
+<header class="hero lp2-masthead">
+<div class="lp2-masthead__inner">
+<span class="lp2-brand">Quarto CMS PE</span>
+<nav class="lp2-navlinks" aria-label="主要ナビゲーション">
+<a href="http://127.0.0.1:8765/">エディタ</a>
+<a href="http://127.0.0.1:8765/editor/new">Lexical</a>
+<a href="http://127.0.0.1:8501/">ダッシュボード</a>
+<a href="content/chronology.html">クロノロジー</a>
+</nav>
+<span class="lp2-tag">v0.1.1 · Quarto + Lexical</span>
+</div>
+</header>
 
+<main class="lp2">
+
+<p class="lp2-eyebrow">QUARTO CMS PE · PERSONAL EDITION</p>
+
+<h1>書いて、整えて、公開する。ローカルで完結する。</h1>
+
+<p class="lp2-lead">
 Quartoで静的サイトを生成し、Lexicalリッチテキストエディタで記事を編集する個人用CMSです。
+FlaskエディタとStreamlitダッシュボードを同梱し、書くところから公開するところまでをこのマシンで完結します。
+</p>
 
-## はじめる
+<div class="lp2-cta">
+<a class="lp2-btn lp2-btn--primary" href="http://127.0.0.1:8765/">エディタを開く →</a>
+<a class="lp2-btn lp2-btn--outline" href="content/chronology.qmd">クロノロジー</a>
+</div>
 
-1. `bash tools/run_editor.sh` でエディタとダッシュボードを起動します。
-2. Streamlitダッシュボード（http://127.0.0.1:8501/）からコンテンツを確認します。
-3. Flaskエディタ（http://127.0.0.1:8765/）またはLexicalエディタ（http://127.0.0.1:8765/editor/new）で記事を作成・編集します。
-4. 保存すると `content/*.qmd` にMarkdownで保存します。`quarto render` で `_site/` にHTMLを生成し、pushするとGitHub Pagesへ公開します。
+<ul class="lp2-proof">
+<li>Lexicalリッチテキスト</li>
+<li>Flask標準エディタ</li>
+<li>Streamlitダッシュボード</li>
+<li>GitHub Pages公開</li>
+</ul>
 
-詳しい手順は [USAGE.md](USAGE.md) を参照してください。姉妹ツール群の開発履歴は [クロノロジー](content/chronology.qmd) にまとめます。
+<div class="lp2-pipeline" aria-label="公開までの流れ">
+<span class="lp2-pipe-step">Lexicalで書く</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">保存（content/*.qmd）</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">quarto render</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">_site/</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">GitHub Pages / VM-web-sv</span>
+</div>
+
+<section class="lp2-section">
+<h2>なぜ、ローカルで完結させるのか</h2>
+<p>記事の執筆とサイトの公開を外部サービスへ預けると、書きかけの文章の置き場所も公開の都合も先方次第になります。このCMSは、書く・保存する・ビルドする・公開するという一連の作業を自分の機械の中で完結させます。</p>
+<div class="lp2-callout">
+<strong>WRITE</strong>
+<p>Lexicalで書式を整えながら書き、Flask標準エディタで素早く直します。</p>
+<strong>SAVE</strong>
+<p>保存すると `content/*.qmd` へMarkdownで保存します。</p>
+<strong>PUBLISH</strong>
+<p>pushするとGitHub Pagesへ公開します。試験用にはVM-web-svへも配信します。</p>
+</div>
+</section>
+
+<section class="lp2-section">
+<h2>できること</h2>
+<div class="lp2-cards">
+<article class="lp2-card">
+<p class="lp2-card__label">LEXICAL</p>
+<h3>Lexicalエディタ</h3>
+<p>リッチテキストで記事を作成・編集します。Markdownとの双方向変換に対応し、BoldやCallout、Diagramの挿入も行います。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">FLASK</p>
+<h3>Flask標準エディタ</h3>
+<p>contenteditableベースのWYSIWYGエディタです。フォーマットツールバーとリアルタイムプレビューを備えます。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">DASHBOARD</p>
+<h3>Streamlitダッシュボード</h3>
+<p>Streamlitダッシュボードでコンテンツの一覧とツリーを確認します。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">AI</p>
+<h3>AIアシスタント（Ollama）</h3>
+<p>Ollamaを導入済みの場合は、記事作成をAIで支援します。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">BUILD</p>
+<h3>Quartoでビルドする</h3>
+<p>`quarto render` で `_site/` にHTMLを生成します。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">PUBLISH</p>
+<h3>公開する</h3>
+<p>pushするとGitHub ActionsがGitHub Pagesへ自動デプロイします。試験用にはVM-web-svへも配信します。</p>
+</article>
+</div>
+</section>
+
+<section class="lp2-section">
+<h2>最短ルート</h2>
+<p>はじめての方は、この4ステップから。むずかしい設定はありません。</p>
+<ol class="lp2-steps">
+<li><span class="lp2-step-num">1</span><div><h3>起動する</h3><p><code>bash tools/run_editor.sh</code> でエディタとダッシュボードを起動します。</p></div></li>
+<li><span class="lp2-step-num">2</span><div><h3>書く</h3><p>FlaskエディタまたはLexicalエディタで記事を作成・編集します。</p></div></li>
+<li><span class="lp2-step-num">3</span><div><h3>保存する</h3><p>保存すると `content/*.qmd` にMarkdownで保存します。</p></div></li>
+<li><span class="lp2-step-num">4</span><div><h3>公開する</h3><p>pushするとGitHub Pagesへ公開します。手元で確かめる場合はVM-web-svへ配信します。</p></div></li>
+</ol>
+<pre><code>$ bash tools/run_editor.sh
+# Flaskエディタ: http://127.0.0.1:8765/
+# Streamlitダッシュボード: http://127.0.0.1:8501/</code></pre>
+</section>
+
+<section class="lp2-section">
+<h2>姉妹ツールとの連携</h2>
+<div class="lp2-panel">
+<p>投稿一覧の「✏️ PE」リンクから、記事を Quarto Editor PE で開いて編集・コミットできます。「Publish to VM-web-sv (test)」ボタンからは、ビルド済みサイトを Docker Sandboxes 上のVM-web-svで配信し、`http://127.0.0.1:48173/` で確認します。</p>
+<p>詳しい手順は <a href="USAGE.md">使い方ガイド（USAGE）</a> を参照してください。姉妹ツール群の開発履歴は <a href="content/chronology.qmd">クロノロジー</a> にまとめます。</p>
+</div>
+</section>
+
+<footer class="lp2-footer">
+<p>Quarto CMS PE · ローカルファーストCMS · <a href="USAGE.md">使い方ガイド</a> · <a href="content/chronology.qmd">クロノロジー</a></p>
+</footer>
+
+</main>
