@@ -1,5 +1,40 @@
 [
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Quarto CMS PE",
+    "section": "",
+    "text": "Quartoで静的サイトを生成し、Lexicalリッチテキストエディタで記事を編集する個人用CMSです。\n\n\n\nbash tools/run_editor.sh でエディタとダッシュボードを起動します。\nStreamlitダッシュボード（http://127.0.0.1:8501/）からコンテンツを確認します。\nFlaskエディタ（http://127.0.0.1:8765/）またはLexicalエディタ（http://127.0.0.1:8765/editor/new）で記事を作成・編集します。\n保存すると content/*.qmd にMarkdownで保存します。quarto render で _site/ にHTMLを生成し、pushするとGitHub Pagesへ公開します。\n\n詳しい手順は USAGE.md を参照してください。"
+  },
+  {
+    "objectID": "index.html#はじめる",
+    "href": "index.html#はじめる",
+    "title": "Quarto CMS PE",
+    "section": "",
+    "text": "bash tools/run_editor.sh でエディタとダッシュボードを起動します。\nStreamlitダッシュボード（http://127.0.0.1:8501/）からコンテンツを確認します。\nFlaskエディタ（http://127.0.0.1:8765/）またはLexicalエディタ（http://127.0.0.1:8765/editor/new）で記事を作成・編集します。\n保存すると content/*.qmd にMarkdownで保存します。quarto render で _site/ にHTMLを生成し、pushするとGitHub Pagesへ公開します。\n\n詳しい手順は USAGE.md を参照してください。"
+  },
+  {
+    "objectID": "content/index.html",
+    "href": "content/index.html",
+    "title": "Welcome",
+    "section": "",
+    "text": "Hello from Quarto\nThis is a sample Quarto document."
+  },
+  {
+    "objectID": "content/new-post.html",
+    "href": "content/new-post.html",
+    "title": "Quarto Site",
+    "section": "",
+    "text": "テスト"
+  },
+  {
+    "objectID": "content/test3.html",
+    "href": "content/test3.html",
+    "title": "Test 3",
+    "section": "",
+    "text": "Test 3"
+  },
+  {
     "objectID": "RECORDING.html",
     "href": "RECORDING.html",
     "title": "録画方法",
@@ -35,20 +70,6 @@
     "text": "画面録画を始める前に、エディタを先に開いておく\nLexicalエディタのRich Text編集 → Markdown保存のフローがおすすめ\n画面内に収まるようブラウザウィンドウを適度にリサイズ"
   },
   {
-    "objectID": "content/my-post.html",
-    "href": "content/my-post.html",
-    "title": "Hello World",
-    "section": "",
-    "text": "Hello World\nThis is a test."
-  },
-  {
-    "objectID": "content/index.html",
-    "href": "content/index.html",
-    "title": "Welcome",
-    "section": "",
-    "text": "Hello from Quarto\nThis is a sample Quarto document."
-  },
-  {
     "objectID": "content/test4.html",
     "href": "content/test4.html",
     "title": "Test 4",
@@ -56,136 +77,115 @@
     "text": "Test 4"
   },
   {
+    "objectID": "content/my-post.html",
+    "href": "content/my-post.html",
+    "title": "Hello World",
+    "section": "",
+    "text": "Hello World\nThis is a test."
+  },
+  {
     "objectID": "USAGE.html",
     "href": "USAGE.html",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
-    "text": "Quartoベースの静的サイトと、ブラウザベースのエディタを組み合わせたCMSツールです。\n\n\n\nこのツールでできること：\n\nコンテンツ作成: Rich Textエディタ（Lexical）で記事を書いて、Markdown形式で保存\nサイト生成: QuartoでMarkdown(.qmd)ファイルをHTML网站に変換\n公開: GitHub Pagesに自動デプロイ\n\n\n\n\n\n\n\n\n必要環境\nバージョン\n\n\n\n\nPython\n3.10 以上\n\n\nNode.js\n16 以上\n\n\nQuarto\n最新版\n\n\nGit\n最新版\n\n\nmacOS / Linux / WSL\n-\n\n\n\n\n\n# 各ツールのバージョン確認\npython3 --version   # → Python 3.10以上\nnode --version      # → v16以上\nquarto --version    # → 最新版\ngit --version       # → 最新版\n\n\n\n# macOSの場合 (Homebrew)\nbrew install python@3.11 node quarto git\n\n# Node.js (npmはNode.jsに付属)\nnode --version\n\n\n\n\n\n\n\ngit clone https://github.com/&lt;username&gt;/quarto-cms-pe.git\ncd quarto-cms-pe\n\n\n\nuv sync\n\nuvがない場合: pip install uv でインストール\n\n\n\n\ncd tools/lexical_frontend\nnpm install\nnpm run build\ncd ../..\n\n\n\n\nGitHubリポジトリを開く\nSettings → Pages → Source\ngh-pages ブランチを選択\n保存\n\n\n\n\n\n\nbash tools/run_editor.sh\n自動的に以下が起動します：\n\n\n\n\n\n\n\n\nサービス\nURL\n用途\n\n\n\n\nStreamlit\nhttp://127.0.0.1:8501\nダッシュボード\n\n\nFlask Editor\nhttp://127.0.0.1:8765\n基本エディタ\n\n\nLexical Editor\nhttp://127.0.0.1:8765/editor/new\nRich Textエディタ\n\n\n\n\n注意: ブラウザでhttp://127.0.0.1:8765 か http://127.0.0.1:8501 を開いてください\n\n\n\n\n\n\n\nURL: http://127.0.0.1:8765\n\n新規作成: 左メニューの「+ New Post」をクリック\n編集: slug・タイトル・本文を入力\n保存: 「Save」ボタンをクリック\nプレビュー: 右側にリアルタイムプレビューが表示\n\n書式ツール:\n\n\n\nボタン\n機能\n\n\n\n\nB\n太字\n\n\nI\n斜体\n\n\nU\n下線\n\n\nH1/H2/H3\n見出し\n\n\n”\n引用\n\n\n🔗\nリンク挿入\n\n\n🖼\n画像挿入\n\n\n•\n箇条書き\n\n\n1.\n番号付きリスト\n\n\n▦\nテーブル挿入\n\n\n\n\n\n\n\nURL: http://127.0.0.1:8765/editor/new\n\nslug入力: ファイル名になる英数字 (例: my-first-post)\nタイトル入力: 記事タイトル\n本文編集: Rich Textエディタで執筆\n保存: 「Save」ボタンをクリック\n\n特徴: - Microsoft Word風の操作感 - Bold / Italic書式 - Callout / Diagram挿入ボタン - Markdown形式で自動保存\n\n\n\n\nURL: http://127.0.0.1:8501\n\n「Open Full Editor」をクリック → Flaskエディタが開く\nQuick ActionsからRender / Publishを実行\n\n\n\n\n\n\n\n\n\n左メニューの「画像」セクションを開く\n「ファイルを選択」→「📤 Upload」\n画像が/assets/に保存される\nエディタで「🖼 画像」ボタン → 画像URLを入力\n\n\n\n\nhttps://example.com/image.jpg\n\n\n\n\n\n\n\n\n\n\n「🔄 Quarto Render」ボタンをクリック\n「🚀 Push (Publish)」でgh-pagesにデプロイ\n\n\n\n\ncd /path/to/quarto-cms-pe\n\n# HTMLを生成 (_site/ ディレクトリ)\nquarto render\n\n# GitHub Pagesに公開\nquarto publish gh-pages\n\n\n\n\nmainブランチにpushすると、GitHub Actionsが自動実行：\nmain push → GitHub Actions → quarto render → gh-pages deploy\ngit add .\ngit commit -m \"Update content\"\ngit push origin main\n数分後、 https://.github.io/quarto-cms-pe で公開されます。\n\n\n\n\n\n\n\nURL: http://127.0.0.1:8765/config\n_quarto.yml をWeb UIから編集できます。\nwebsite:\n  title: \"My Blog\"\n  navbar:\n    left:\n      - href: index.qmd\n        text: Home\n      - href: about.qmd\n        text: About\n\n\n\n_quarto.ymlのformat.html.themeを変更:\nformat:\n  html:\n    theme: cosmo    # 他に: flatly, litera, minty, pulse, sandstone, simplex, solar, united, lumen, morph, journal, yeti, zephyr\n\n\n\n\n\nOllama 설치済みの場合、記事作成をAI协助できます。\nURL: http://127.0.0.1:8765/ollama\n\n\n# macOS\nbrew install ollama\n\n# 起動\nollama serve\n\n# モデルダウンロード (例: llama3)\nollama pull llama3\n\n\n\n\n「🤖 Ollama」メニューを開く\nモデルを選択 (llama3, mistral, codellama等)\nプロンプトを入力 → Send\n返答案を「📥 Insert to Editor」でエディタに挿入\n\n\n\n\n\n\nquarto-cms-pe/\n├── content/           # 記事ファイル (*.qmd)\n│   ├── index.qmd\n│   └── my-post.qmd\n├── assets/            # 画像などの静的ファイル\n├── _site/            # 生成されたHTML (自動生成)\n├── _quarto.yml       # サイト設定\n└── tools/\n    └── streamlit_editor.py  # CMSアプリ\n\n\n\n\n\n\n# ポート確認\nlsof -i :8765\nlsof -i :8501\n\n# プロセスをkill\nkill -9 &lt;PID&gt;\n\n\n\n# macOS\nbrew install quarto\n\n# または\ncurl -LO https://quarto.org/download/latest/quarto-mac.pkg\nopen quarto-mac.pkg\n\n\n\n# Lexicalを再ビルド\ncd tools/lexical_frontend\nrm -rf node_modules package-lock.json\nnpm install\nnpm run build\n\n\n\n\nGitHubリポジトリ → Settings → Pages → Sourceがgh-pagesになっているか確認\nGitHub Actionsのログを確認 (リポジトリ → Actionsタブ)\n\n\n\n\n\n画像がassets/フォルダにあるか確認\nパスが/assets/filename.jpgになっているか確認\n\n\n\n\n\n\n\n\n\n操作\nコマンド\n\n\n\n\n起動\nbash tools/run_editor.sh\n\n\nビルド\nquarto render\n\n\n公開\nquarto publish gh-pages\n\n\n停止\nCtrl+C\n\n\nLexical再ビルド\ncd tools/lexical_frontend && npm run build\n\n\n\n\n\n\n\n\nこのCMSはローカル開発用です\nネットワークに公開する場合は認証を追加してください\n機密情報を.envファイルで管理し、コミットしない\n\n\n\n\n\n問題が発生した場合は:\n\nDEV-MEMO.md - 開発者向け技術メモ\nPLAN_quarto-lexical-pe.md - 設計・実装計画\nGitHub Issues - バグ報告・機能リクエスト"
+    "text": "Quartoで静的サイトを生成し、ブラウザベースのエディタで記事を編集するCMSツールです。\n\n\n\nこのツールでできること：\n\nコンテンツ作成: Rich Textエディタ（Lexical）で記事を書いて、Markdown形式で保存\nサイト生成: QuartoでMarkdown(.qmd)ファイルをHTMLサイトに変換\n公開: GitHub Pagesに自動デプロイ\n\n\n\n\n\n\n\n\n必要環境\nバージョン\n\n\n\n\nPython\n3.10 以上\n\n\nNode.js\n16 以上\n\n\nQuarto\n最新版\n\n\nGit\n最新版\n\n\nmacOS / Linux / WSL\n-\n\n\n\n\n\n# 各ツールのバージョン確認\npython3 --version   # → Python 3.10以上\nnode --version      # → v16以上\nquarto --version    # → 最新版\ngit --version       # → 最新版\n\n\n\n# macOSの場合 (Homebrew)\nbrew install python@3.11 node quarto git\n\n# Node.js (npmはNode.jsに付属)\nnode --version\n\n\n\n\n\n\n\ngit clone https://github.com/&lt;username&gt;/quarto-cms-pe.git\ncd quarto-cms-pe\n\n\n\nuv sync\n\nuvがない場合: pip install uv でインストール\n\n\n\n\ncd tools/lexical_frontend\nnpm install\nnpm run build\ncd ../..\n\n\n\n\nGitHubリポジトリを開く\nSettings → Pages → Source\ngh-pages ブランチを選択\n保存\n\n\n\n\n\n\nbash tools/run_editor.sh\n自動的に以下が起動します：\n\n\n\n\n\n\n\n\nサービス\nURL\n用途\n\n\n\n\nStreamlit\nhttp://127.0.0.1:8501\nダッシュボード\n\n\nFlask Editor\nhttp://127.0.0.1:8765\n基本エディタ\n\n\nLexical Editor\nhttp://127.0.0.1:8765/editor/new\nRich Textエディタ\n\n\n\n\n注意: ブラウザでhttp://127.0.0.1:8765 か http://127.0.0.1:8501 を開いてください\n\n\n\n\n\n\n\nURL: http://127.0.0.1:8765\n\n新規作成: 左メニューの「+ New Post」をクリック\n編集: slug・タイトル・本文を入力\n保存: 「Save」ボタンをクリック\nプレビュー: 右側にリアルタイムプレビューが表示\n\n書式ツール:\n\n\n\nボタン\n機能\n\n\n\n\nB\n太字\n\n\nI\n斜体\n\n\nU\n下線\n\n\nH1/H2/H3\n見出し\n\n\n”\n引用\n\n\n🔗\nリンク挿入\n\n\n🖼\n画像挿入\n\n\n•\n箇条書き\n\n\n1.\n番号付きリスト\n\n\n▦\nテーブル挿入\n\n\n\n\n\n\n\nURL: http://127.0.0.1:8765/editor/new\n\nslug入力: ファイル名になる英数字 (例: my-first-post)\nタイトル入力: 記事タイトル\n本文編集: Rich Textエディタで執筆\n保存: 「Save」ボタンをクリック\n\n特徴: - Microsoft Word風の操作感 - Bold / Italic書式 - Callout / Diagram挿入ボタン - Markdown形式で自動保存\n\n\n\n\nURL: http://127.0.0.1:8501\n\n「Open Full Editor」をクリック → Flaskエディタが開く\nQuick ActionsからRender / Publishを実行\n\n\n\n\n\n\n\n\n\n左メニューの「画像」セクションを開く\n「ファイルを選択」→「📤 Upload」\n画像が/assets/に保存される\nエディタで「🖼 画像」ボタン → 画像URLを入力\n\n\n\n\nhttps://example.com/image.jpg\n\n\n\n\n\n\n\n\n\n\n「🔄 Quarto Render」ボタンをクリック\n「🚀 Push (Publish)」でgh-pagesにデプロイ\n\n\n\n\ncd /path/to/quarto-cms-pe\n\n# HTMLを生成 (_site/ ディレクトリ)\nquarto render\n\n# GitHub Pagesに公開\nquarto publish gh-pages\n\n\n\n\nmainブランチにpushすると、GitHub Actionsが自動実行：\nmain push → GitHub Actions → quarto render → gh-pages deploy\ngit add .\ngit commit -m \"Update content\"\ngit push origin main\n数分後、 https://.github.io/quarto-cms-pe で公開します。\n\n\n\n\n\n\n\nURL: http://127.0.0.1:8765/config\n_quarto.yml をWeb UIから編集します。\nwebsite:\n  title: \"My Blog\"\n  navbar:\n    left:\n      - href: index.qmd\n        text: Home\n      - href: about.qmd\n        text: About\n\n\n\n_quarto.ymlのformat.html.themeを変更:\nformat:\n  html:\n    theme: cosmo    # 他に: flatly, litera, minty, pulse, sandstone, simplex, solar, united, lumen, morph, journal, yeti, zephyr\n\n\n\n\n\nOllamaをインストール済みの場合、記事作成をAIで支援します。\nURL: http://127.0.0.1:8765/ollama\n\n\n# macOS\nbrew install ollama\n\n# 起動\nollama serve\n\n# モデルダウンロード (例: llama3)\nollama pull llama3\n\n\n\n\n「🤖 Ollama」メニューを開く\nモデルを選択 (llama3, mistral, codellama等)\nプロンプトを入力 → Send\n返答案を「📥 Insert to Editor」でエディタに挿入\n\n\n\n\n\n\nquarto-cms-pe/\n├── content/           # 記事ファイル (*.qmd)\n│   ├── index.qmd\n│   └── my-post.qmd\n├── assets/            # 画像などの静的ファイル\n├── _site/            # 生成されたHTML (自動生成)\n├── _quarto.yml       # サイト設定\n└── tools/\n    └── streamlit_editor.py  # CMSアプリ\n\n\n\n\n\n\n# ポート確認\nlsof -i :8765\nlsof -i :8501\n\n# プロセスをkill\nkill -9 &lt;PID&gt;\n\n\n\n# macOS\nbrew install quarto\n\n# または\ncurl -LO https://quarto.org/download/latest/quarto-mac.pkg\nopen quarto-mac.pkg\n\n\n\n# Lexicalを再ビルド\ncd tools/lexical_frontend\nrm -rf node_modules package-lock.json\nnpm install\nnpm run build\n\n\n\n\nGitHubリポジトリ → Settings → Pages → Sourceがgh-pagesになっているか確認\nGitHub Actionsのログを確認 (リポジトリ → Actionsタブ)\n\n\n\n\n\n画像がassets/フォルダにあるか確認\nパスが/assets/filename.jpgになっているか確認\n\n\n\n\n\n\n\n\n\n操作\nコマンド\n\n\n\n\n起動\nbash tools/run_editor.sh\n\n\nビルド\nquarto render\n\n\n公開\nquarto publish gh-pages\n\n\n停止\nCtrl+C\n\n\nLexical再ビルド\ncd tools/lexical_frontend && npm run build\n\n\n\n\n\n\n\n\nこのCMSはローカル開発用です\nネットワークに公開する場合は認証を追加してください\n機密情報を.envファイルで管理し、コミットしない\n\n\n\n\n\n問題が発生した場合は:\n\nDEV-MEMO.md - 開発者向け技術メモ\nPLAN_quarto-lexical-pe.md - 設計・実装計画\nGitHub Issues - バグ報告・機能リクエスト"
   },
   {
     "objectID": "USAGE.html#概要",
     "href": "USAGE.html#概要",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
-    "text": "このツールでできること：\n\nコンテンツ作成: Rich Textエディタ（Lexical）で記事を書いて、Markdown形式で保存\nサイト生成: QuartoでMarkdown(.qmd)ファイルをHTML网站に変換\n公開: GitHub Pagesに自動デプロイ"
+    "text": "このツールでできること：\n\nコンテンツ作成: Rich Textエディタ（Lexical）で記事を書いて、Markdown形式で保存\nサイト生成: QuartoでMarkdown(.qmd)ファイルをHTMLサイトに変換\n公開: GitHub Pagesに自動デプロイ"
   },
   {
     "objectID": "USAGE.html#前提条件",
     "href": "USAGE.html#前提条件",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
     "text": "必要環境\nバージョン\n\n\n\n\nPython\n3.10 以上\n\n\nNode.js\n16 以上\n\n\nQuarto\n最新版\n\n\nGit\n最新版\n\n\nmacOS / Linux / WSL\n-\n\n\n\n\n\n# 各ツールのバージョン確認\npython3 --version   # → Python 3.10以上\nnode --version      # → v16以上\nquarto --version    # → 最新版\ngit --version       # → 最新版\n\n\n\n# macOSの場合 (Homebrew)\nbrew install python@3.11 node quarto git\n\n# Node.js (npmはNode.jsに付属)\nnode --version"
   },
   {
     "objectID": "USAGE.html#セットアップ-初回のみ",
     "href": "USAGE.html#セットアップ-初回のみ",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
     "text": "git clone https://github.com/&lt;username&gt;/quarto-cms-pe.git\ncd quarto-cms-pe\n\n\n\nuv sync\n\nuvがない場合: pip install uv でインストール\n\n\n\n\ncd tools/lexical_frontend\nnpm install\nnpm run build\ncd ../..\n\n\n\n\nGitHubリポジトリを開く\nSettings → Pages → Source\ngh-pages ブランチを選択\n保存"
   },
   {
     "objectID": "USAGE.html#起動方法",
     "href": "USAGE.html#起動方法",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
     "text": "bash tools/run_editor.sh\n自動的に以下が起動します：\n\n\n\n\n\n\n\n\nサービス\nURL\n用途\n\n\n\n\nStreamlit\nhttp://127.0.0.1:8501\nダッシュボード\n\n\nFlask Editor\nhttp://127.0.0.1:8765\n基本エディタ\n\n\nLexical Editor\nhttp://127.0.0.1:8765/editor/new\nRich Textエディタ\n\n\n\n\n注意: ブラウザでhttp://127.0.0.1:8765 か http://127.0.0.1:8501 を開いてください"
   },
   {
     "objectID": "USAGE.html#エディタの使い方",
     "href": "USAGE.html#エディタの使い方",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
     "text": "URL: http://127.0.0.1:8765\n\n新規作成: 左メニューの「+ New Post」をクリック\n編集: slug・タイトル・本文を入力\n保存: 「Save」ボタンをクリック\nプレビュー: 右側にリアルタイムプレビューが表示\n\n書式ツール:\n\n\n\nボタン\n機能\n\n\n\n\nB\n太字\n\n\nI\n斜体\n\n\nU\n下線\n\n\nH1/H2/H3\n見出し\n\n\n”\n引用\n\n\n🔗\nリンク挿入\n\n\n🖼\n画像挿入\n\n\n•\n箇条書き\n\n\n1.\n番号付きリスト\n\n\n▦\nテーブル挿入\n\n\n\n\n\n\n\nURL: http://127.0.0.1:8765/editor/new\n\nslug入力: ファイル名になる英数字 (例: my-first-post)\nタイトル入力: 記事タイトル\n本文編集: Rich Textエディタで執筆\n保存: 「Save」ボタンをクリック\n\n特徴: - Microsoft Word風の操作感 - Bold / Italic書式 - Callout / Diagram挿入ボタン - Markdown形式で自動保存\n\n\n\n\nURL: http://127.0.0.1:8501\n\n「Open Full Editor」をクリック → Flaskエディタが開く\nQuick ActionsからRender / Publishを実行"
   },
   {
     "objectID": "USAGE.html#画像の挿入",
     "href": "USAGE.html#画像の挿入",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
     "text": "左メニューの「画像」セクションを開く\n「ファイルを選択」→「📤 Upload」\n画像が/assets/に保存される\nエディタで「🖼 画像」ボタン → 画像URLを入力\n\n\n\n\nhttps://example.com/image.jpg"
   },
   {
     "objectID": "USAGE.html#サイトビルドと公開",
     "href": "USAGE.html#サイトビルドと公開",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
-    "text": "「🔄 Quarto Render」ボタンをクリック\n「🚀 Push (Publish)」でgh-pagesにデプロイ\n\n\n\n\ncd /path/to/quarto-cms-pe\n\n# HTMLを生成 (_site/ ディレクトリ)\nquarto render\n\n# GitHub Pagesに公開\nquarto publish gh-pages\n\n\n\n\nmainブランチにpushすると、GitHub Actionsが自動実行：\nmain push → GitHub Actions → quarto render → gh-pages deploy\ngit add .\ngit commit -m \"Update content\"\ngit push origin main\n数分後、 https://.github.io/quarto-cms-pe で公開されます。"
+    "text": "「🔄 Quarto Render」ボタンをクリック\n「🚀 Push (Publish)」でgh-pagesにデプロイ\n\n\n\n\ncd /path/to/quarto-cms-pe\n\n# HTMLを生成 (_site/ ディレクトリ)\nquarto render\n\n# GitHub Pagesに公開\nquarto publish gh-pages\n\n\n\n\nmainブランチにpushすると、GitHub Actionsが自動実行：\nmain push → GitHub Actions → quarto render → gh-pages deploy\ngit add .\ngit commit -m \"Update content\"\ngit push origin main\n数分後、 https://.github.io/quarto-cms-pe で公開します。"
   },
   {
     "objectID": "USAGE.html#設定変更",
     "href": "USAGE.html#設定変更",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
-    "text": "URL: http://127.0.0.1:8765/config\n_quarto.yml をWeb UIから編集できます。\nwebsite:\n  title: \"My Blog\"\n  navbar:\n    left:\n      - href: index.qmd\n        text: Home\n      - href: about.qmd\n        text: About\n\n\n\n_quarto.ymlのformat.html.themeを変更:\nformat:\n  html:\n    theme: cosmo    # 他に: flatly, litera, minty, pulse, sandstone, simplex, solar, united, lumen, morph, journal, yeti, zephyr"
+    "text": "URL: http://127.0.0.1:8765/config\n_quarto.yml をWeb UIから編集します。\nwebsite:\n  title: \"My Blog\"\n  navbar:\n    left:\n      - href: index.qmd\n        text: Home\n      - href: about.qmd\n        text: About\n\n\n\n_quarto.ymlのformat.html.themeを変更:\nformat:\n  html:\n    theme: cosmo    # 他に: flatly, litera, minty, pulse, sandstone, simplex, solar, united, lumen, morph, journal, yeti, zephyr"
   },
   {
     "objectID": "USAGE.html#ai-assistant-ollama",
     "href": "USAGE.html#ai-assistant-ollama",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
-    "text": "Ollama 설치済みの場合、記事作成をAI协助できます。\nURL: http://127.0.0.1:8765/ollama\n\n\n# macOS\nbrew install ollama\n\n# 起動\nollama serve\n\n# モデルダウンロード (例: llama3)\nollama pull llama3\n\n\n\n\n「🤖 Ollama」メニューを開く\nモデルを選択 (llama3, mistral, codellama等)\nプロンプトを入力 → Send\n返答案を「📥 Insert to Editor」でエディタに挿入"
+    "text": "Ollamaをインストール済みの場合、記事作成をAIで支援します。\nURL: http://127.0.0.1:8765/ollama\n\n\n# macOS\nbrew install ollama\n\n# 起動\nollama serve\n\n# モデルダウンロード (例: llama3)\nollama pull llama3\n\n\n\n\n「🤖 Ollama」メニューを開く\nモデルを選択 (llama3, mistral, codellama等)\nプロンプトを入力 → Send\n返答案を「📥 Insert to Editor」でエディタに挿入"
   },
   {
     "objectID": "USAGE.html#ファイル構成",
     "href": "USAGE.html#ファイル構成",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
     "text": "quarto-cms-pe/\n├── content/           # 記事ファイル (*.qmd)\n│   ├── index.qmd\n│   └── my-post.qmd\n├── assets/            # 画像などの静的ファイル\n├── _site/            # 生成されたHTML (自動生成)\n├── _quarto.yml       # サイト設定\n└── tools/\n    └── streamlit_editor.py  # CMSアプリ"
   },
   {
     "objectID": "USAGE.html#トラブルシューティング",
     "href": "USAGE.html#トラブルシューティング",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
     "text": "# ポート確認\nlsof -i :8765\nlsof -i :8501\n\n# プロセスをkill\nkill -9 &lt;PID&gt;\n\n\n\n# macOS\nbrew install quarto\n\n# または\ncurl -LO https://quarto.org/download/latest/quarto-mac.pkg\nopen quarto-mac.pkg\n\n\n\n# Lexicalを再ビルド\ncd tools/lexical_frontend\nrm -rf node_modules package-lock.json\nnpm install\nnpm run build\n\n\n\n\nGitHubリポジトリ → Settings → Pages → Sourceがgh-pagesになっているか確認\nGitHub Actionsのログを確認 (リポジトリ → Actionsタブ)\n\n\n\n\n\n画像がassets/フォルダにあるか確認\nパスが/assets/filename.jpgになっているか確認"
   },
   {
     "objectID": "USAGE.html#コマンド早見表",
     "href": "USAGE.html#コマンド早見表",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
     "text": "操作\nコマンド\n\n\n\n\n起動\nbash tools/run_editor.sh\n\n\nビルド\nquarto render\n\n\n公開\nquarto publish gh-pages\n\n\n停止\nCtrl+C\n\n\nLexical再ビルド\ncd tools/lexical_frontend && npm run build"
   },
   {
     "objectID": "USAGE.html#セキュリティ注意",
     "href": "USAGE.html#セキュリティ注意",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
     "text": "このCMSはローカル開発用です\nネットワークに公開する場合は認証を追加してください\n機密情報を.envファイルで管理し、コミットしない"
   },
   {
     "objectID": "USAGE.html#サポート",
     "href": "USAGE.html#サポート",
-    "title": "Quarto CMS - ユーザーマニュアル",
+    "title": "Quarto CMS PE ユーザーマニュアル",
     "section": "",
     "text": "問題が発生した場合は:\n\nDEV-MEMO.md - 開発者向け技術メモ\nPLAN_quarto-lexical-pe.md - 設計・実装計画\nGitHub Issues - バグ報告・機能リクエスト"
-  },
-  {
-    "objectID": "content/test3.html",
-    "href": "content/test3.html",
-    "title": "Test 3",
-    "section": "",
-    "text": "Test 3"
-  },
-  {
-    "objectID": "content/new-post.html",
-    "href": "content/new-post.html",
-    "title": "TEST - Quarto CMS",
-    "section": "",
-    "text": "TEST - Quarto CMS\npush"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "My Quarto Site",
-    "section": "",
-    "text": "This site is generated with Quarto.\n\n\n\nEdit content in content/ folder using the Streamlit editor\nRun quarto render to build locally\nPush to main to deploy to GitHub Pages"
-  },
-  {
-    "objectID": "index.html#getting-started",
-    "href": "index.html#getting-started",
-    "title": "My Quarto Site",
-    "section": "",
-    "text": "Edit content in content/ folder using the Streamlit editor\nRun quarto render to build locally\nPush to main to deploy to GitHub Pages"
   }
 ]
