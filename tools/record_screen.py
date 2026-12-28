@@ -23,6 +23,7 @@ print("Press Ctrl+C to stop recording\n")
 # Check if ffmpeg is available
 ffmpeg_available = subprocess.run(["which", "ffmpeg"], capture_output=True).returncode == 0
 
+failed = not ffmpeg_available
 if ffmpeg_available:
     # Use ffmpeg for recording
     print("Using ffmpeg...")
@@ -38,7 +39,10 @@ if ffmpeg_available:
         ], check=True)
     except KeyboardInterrupt:
         print("\nRecording stopped")
-except:
+    except Exception:
+        failed = True
+
+if failed:
     # Fallback: open macOS screen recording UI
     print("Using macOS Screen Recording...")
     print("\nPlease use one of the following methods:")

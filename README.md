@@ -1,6 +1,6 @@
-# Quarto + Lexical CMS
+# Quarto CMS PE
 
-Quartoベースの静的サイトジェネレーターと、Meta/Facebook製Rich Textエディタ（Lexical）を組み合わせたCMS。
+Quartoで静的サイトを生成し、Lexicalリッチテキストエディタで記事を編集する個人用CMSです。
 
 ## 技術スタック
 
@@ -63,4 +63,4 @@ mainブランチにpush → GitHub Actionsが自動的に:
 ## 開発
 
 - Lexical JS再ビルド: `cd tools/lexical_frontend && npm run build`
-- 詳細は [DEV-MEMO.md](DEV-MEMO.md) を参照
+- 詳細は [USAGE.md](USAGE.md) を参照

@@ -1,6 +1,6 @@
-# Quarto CMS - ユーザーマニュアル
+# Quarto CMS PE ユーザーマニュアル
 
-Quartoベースの静的サイトと、ブラウザベースのエディタを組み合わせたCMSツールです。
+Quartoで静的サイトを生成し、ブラウザベースのエディタで記事を編集するCMSツールです。
 
 ---
 
@@ -9,7 +9,7 @@ Quartoベースの静的サイトと、ブラウザベースのエディタを�
 このツールでできること：
 
 - **コンテンツ作成**: Rich Textエディタ（Lexical）で記事を書いて、Markdown形式で保存
-- **サイト生成**: QuartoでMarkdown(.qmd)ファイルをHTML网站に変換
+- **サイト生成**: QuartoでMarkdown(.qmd)ファイルをHTMLサイトに変換
 - **公開**: GitHub Pagesに自動デプロイ
 
 ---
@@ -205,7 +205,7 @@ git commit -m "Update content"
 git push origin main
 ```
 
-数分後、 https://<username>.github.io/quarto-cms-pe で公開されます。
+数分後、 https://<username>.github.io/quarto-cms-pe で公開します。
 
 ---
 
@@ -215,7 +215,7 @@ git push origin main
 
 **URL**: http://127.0.0.1:8765/config
 
-`_quarto.yml` をWeb UIから編集できます。
+`_quarto.yml` をWeb UIから編集します。
 
 ```yaml
 website:
@@ -242,11 +242,11 @@ format:
 
 ## AI Assistant (Ollama)
 
-Ollama 설치済みの場合、記事作成をAI协助できます。
+Ollamaをインストール済みの場合、記事作成をAIで支援します。
 
 **URL**: http://127.0.0.1:8765/ollama
 
-### Ollama 설치方法
+### Ollamaのインストール方法
 
 ```bash
 # macOS

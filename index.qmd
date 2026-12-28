@@ -1,13 +1,17 @@
 ---
-title: "My Quarto Site"
+title: "Quarto CMS PE"
+lang: ja
 ---
 
-# Welcome
+# Quarto CMS PE
 
-This site is generated with Quarto.
+Quartoで静的サイトを生成し、Lexicalリッチテキストエディタで記事を編集する個人用CMSです。
 
-## Getting Started
+## はじめる
 
-1. Edit content in `content/` folder using the Streamlit editor
-2. Run `quarto render` to build locally
-3. Push to main to deploy to GitHub Pages
+1. `bash tools/run_editor.sh` でエディタとダッシュボードを起動します。
+2. Streamlitダッシュボード（http://127.0.0.1:8501/）からコンテンツを確認します。
+3. Flaskエディタ（http://127.0.0.1:8765/）またはLexicalエディタ（http://127.0.0.1:8765/editor/new）で記事を作成・編集します。
+4. 保存すると `content/*.qmd` にMarkdownで保存します。`quarto render` で `_site/` にHTMLを生成し、pushするとGitHub Pagesへ公開します。
+
+詳しい手順は [USAGE.md](USAGE.md) を参照してください。
