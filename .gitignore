@@ -64,3 +64,6 @@ ehthumbs.db
 
 # UV
 # uv.lock はコミットする（再現性確保）
+
+/.quarto/
+**/*.quarto_ipynb
