@@ -49,6 +49,13 @@ date: 2026-12-28
 | 2026-12-28 | 姉妹ツール横断 | 全リポジトリを機能点検し、ドキュメントの能動態化と横断整合チェック（`check:sisters`）を新設 |
 | 2026-12-28 | quarto-plus | パイプラインを通し検証（ホスト／sbx VM両方で`build:all`成功）し、前提条件（Node 22等）を是正 |
 | 2026-12-28 | quarto-cms-pe | 本クロノロジー頁を設置し、姉妹群の時系列記録の置き場所として位置付けた |
+| 2026-12-28 | quarto-cms-pe | GitHub PagesへのデプロイをGitHub Actionsのartifact方式へ移行し、ビルド・公開を自動化 |
+| 2026-12-28 | quarto-cms-pe | サイトデザインをQuarto Editor PEに寄せ（ダークナビゲーション・グリッド背景・青のアクセント）、トップ頁をLP構成に再編 |
+| 2026-12-28 | quarto-cms-pe | 公開LPのリンク先を `127.0.0.1` のローカルURLから公開先（使い方・GitHub・クロノロジー）へ是正し、試験用VMの内部文言をLP本文から除去 |
+| 2026-12-28 | quarto-cms-pe | LPに応用編セクションと実例ページ5件（Callout/Diagram、AI推敲、サイト設定、画像、Docker Sandboxes手元配信）を追加し、公開を確認 |
+| 2026-12-28 | Quarto Editor PE | v0.7.27：姉妹ツール群の横断点検と整備を確定（`check:sisters` 新設、quarto-cms-peへのクロノロジー設置、ドキュメントの能動態化）と通し再検証を実施 |
+| 2026-12-30 | Quarto Editor PE | v0.7.28：q2 Phase 2を取り込み正式版化（typst PDF出力、Reveal.js描画、``execute: enabled: false`` の尊重、レンダリングエラーの日本語要約、Colab同梱Quarto 1.11.9への更新）とドキュメントの能動態を徹底 |
+| 2026-12-30 | Quarto Editor PE | v0.7.29：LPを5タブ式へ再編し、テンプレート選択画面に中身プレビュー・カテゴリ別グループ表示・形式フィルタ・複数語AND検索を追加 |
 
 ## 役割分担
 
